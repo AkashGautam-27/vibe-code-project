@@ -4,6 +4,7 @@ import { Eraser, Download, Loader2, RotateCcw } from 'lucide-react';
 import AppLayout from '../components/AppLayout';
 import UploadDropzone from '../components/UploadDropzone';
 import BeforeAfterSlider from '../components/BeforeAfterSlider';
+import { imageAPI } from '../services/api';
 import { addProcessedImage, showToast } from '../features/appSlice';
 import { downloadDataUrl, formatBytes } from '../utils/format';
 
@@ -21,29 +22,40 @@ export default function BgRemoverPage() {
   const [image, setImage] = useState(null);
   const [bgColor, setBgColor] = useState('transparent');
   const [processing, setProcessing] = useState(false);
-  const [processed, setProcessed] = useState(false);
+  const [outputUrl, setOutputUrl] = useState(null);
 
-  const handleProcess = () => {
+  const handleProcess = async () => {
     if (!image) return;
     setProcessing(true);
-    setTimeout(() => {
+    try {
+      const formData = new FormData();
+      formData.append('image', image.file);
+      if (bgColor !== 'transparent') formData.append('bgColor', bgColor);
+
+      const res = await imageAPI.removeBackground(formData);
+      const saved = res.data?.image;
+      if (saved) {
+        setOutputUrl(saved.outputUrl);
+        dispatch(
+          addProcessedImage({
+            id: saved._id,
+            name: saved.originalName,
+            operation: 'bg-removal',
+            originalSize: formatBytes(saved.originalSize),
+            processedSize: formatBytes(saved.outputSize),
+            dimensions: `${saved.width} × ${saved.height}`,
+            format: (saved.outputFormat || 'PNG').toUpperCase(),
+            createdAt: 'Just now',
+            accent: 'from-brand-purple/40 to-brand-cyan/30',
+          })
+        );
+      }
+      dispatch(showToast({ type: 'success', message: 'Background removed successfully.' }));
+    } catch (err) {
+      dispatch(showToast({ type: 'error', message: err.message || 'Background removal failed.' }));
+    } finally {
       setProcessing(false);
-      setProcessed(true);
-      dispatch(
-        addProcessedImage({
-          id: `img_${Date.now()}`,
-          name: image.file.name,
-          operation: 'bg-removal',
-          originalSize: formatBytes(image.file.size),
-          processedSize: formatBytes(Math.max(40000, image.file.size * 0.62)),
-          dimensions: 'Auto PNG',
-          format: 'PNG',
-          createdAt: 'Just now',
-          accent: 'from-brand-purple/40 to-brand-cyan/30',
-        })
-      );
-      dispatch(showToast({ type: 'success', message: 'Background removed (Demo preview).' }));
-    }, 900);
+    }
   };
 
   return (
@@ -57,7 +69,7 @@ export default function BgRemoverPage() {
             <UploadDropzone
               onFileSelect={(payload) => {
                 setImage(payload);
-                setProcessed(false);
+                setOutputUrl(null);
               }}
               title="Upload an image to remove its background"
             />
@@ -65,13 +77,12 @@ export default function BgRemoverPage() {
             <div className="space-y-4">
               <BeforeAfterSlider
                 beforeSrc={image.dataUrl}
-                afterSrc={image.dataUrl}
+                afterSrc={outputUrl || image.dataUrl}
                 checkerboard={bgColor === 'transparent'}
                 afterStyle={{
                   backgroundColor: bgColor === 'transparent' ? 'transparent' : bgColor,
-                  filter: processed ? 'drop-shadow(0 12px 24px rgba(0,0,0,0.4))' : 'none',
                 }}
-                afterLabel={bgColor === 'transparent' ? 'Transparent PNG' : 'New Background'}
+                afterLabel={outputUrl ? 'Processed PNG' : 'Preview'}
               />
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <span className="text-xs font-mono text-dark-on-surface-variant">
@@ -80,7 +91,7 @@ export default function BgRemoverPage() {
                 <button
                   onClick={() => {
                     setImage(null);
-                    setProcessed(false);
+                    setOutputUrl(null);
                   }}
                   className="inline-flex items-center gap-1.5 text-xs font-medium text-dark-on-surface-variant hover:text-white"
                 >
@@ -91,7 +102,6 @@ export default function BgRemoverPage() {
           )}
         </div>
 
-        {/* Inspector Panel */}
         <aside className="p-5 rounded-lg bg-dark-surface-container-low border border-dark-outline-variant/50 space-y-6 h-fit">
           <div>
             <h3 className="text-sm font-semibold text-white mb-3">Background Color</h3>
@@ -116,48 +126,21 @@ export default function BgRemoverPage() {
                 </button>
               ))}
             </div>
-
-            <div className="mt-4">
-              <label className="block text-xs text-dark-on-surface-variant mb-1.5">
-                Custom HEX Color
-              </label>
-              <div className="flex items-center gap-2">
-                <input
-                  type="color"
-                  value={bgColor === 'transparent' ? '#5B4BFF' : bgColor}
-                  onChange={(e) => setBgColor(e.target.value)}
-                  className="w-10 h-9 rounded border border-dark-outline-variant bg-transparent cursor-pointer"
-                />
-                <input
-                  type="text"
-                  value={bgColor}
-                  onChange={(e) => setBgColor(e.target.value)}
-                  className="flex-1 px-3 py-2 rounded-md bg-dark-surface-container border border-dark-outline-variant text-xs font-mono text-white"
-                />
-              </div>
-            </div>
           </div>
 
           <div className="space-y-2.5 pt-2 border-t border-dark-outline-variant/40">
             <button
               onClick={handleProcess}
               disabled={!image || processing}
-              className="w-full py-2.5 rounded-md bg-brand-purple hover:bg-brand-violet disabled:opacity-50 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
+              className="w-full py-2.5 rounded-md bg-brand-purple hover:bg-brand-violet disabled:opacity-50 text-white font-semibold text-sm flex items-center justify-center gap-2"
             >
-              {processing ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin" /> Processing…
-                </>
-              ) : (
-                <>
-                  <Eraser className="w-4 h-4" /> Remove Background
-                </>
-              )}
+              {processing ? <Loader2 className="w-4 h-4 animate-spin" /> : <Eraser className="w-4 h-4" />}
+              {processing ? 'Processing…' : 'Remove Background'}
             </button>
             <button
-              onClick={() => image && downloadDataUrl(image.dataUrl, `nobg-${image.file.name}`)}
+              onClick={() => (outputUrl || image) && downloadDataUrl(outputUrl || image.dataUrl, `nobg-${image.file.name}`)}
               disabled={!image}
-              className="w-full py-2.5 rounded-md bg-dark-surface-container-high hover:bg-dark-surface-bright disabled:opacity-50 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
+              className="w-full py-2.5 rounded-md bg-dark-surface-container-high hover:bg-dark-surface-bright disabled:opacity-50 text-white font-semibold text-sm flex items-center justify-center gap-2"
             >
               <Download className="w-4 h-4" /> Download PNG
             </button>

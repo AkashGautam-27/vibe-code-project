@@ -1,6 +1,7 @@
 import React from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import Toast from './components/Toast';
+import ProtectedRoute from './components/ProtectedRoute';
 import LandingPage from './pages/LandingPage';
 import FeaturesPage from './pages/FeaturesPage';
 import PricingPage from './pages/PricingPage';
@@ -16,27 +17,33 @@ import MyImagesPage from './pages/MyImagesPage';
 import BillingPage from './pages/BillingPage';
 import PaymentPage from './pages/PaymentPage';
 import SettingsPage from './pages/SettingsPage';
+import NotFoundPage from './pages/NotFoundPage';
 
 export default function App() {
   return (
     <>
       <Routes>
+        {/* Public Routes */}
         <Route path="/" element={<LandingPage />} />
         <Route path="/features" element={<FeaturesPage />} />
         <Route path="/pricing" element={<PricingPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/signup" element={<SignupPage />} />
-        <Route path="/dashboard" element={<DashboardPage />} />
-        <Route path="/editor/bg-remove" element={<BgRemoverPage />} />
-        <Route path="/editor/resize" element={<ResizerPage />} />
-        <Route path="/editor/compress" element={<CompressorPage />} />
-        <Route path="/editor/filters" element={<FiltersPage />} />
-        <Route path="/editor/convert" element={<ConverterPage />} />
-        <Route path="/my-images" element={<MyImagesPage />} />
-        <Route path="/billing" element={<BillingPage />} />
-        <Route path="/payment" element={<PaymentPage />} />
-        <Route path="/settings" element={<SettingsPage />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
+
+        {/* Protected App Routes (mock auth state) */}
+        <Route path="/dashboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
+        <Route path="/editor/bg-remove" element={<ProtectedRoute><BgRemoverPage /></ProtectedRoute>} />
+        <Route path="/editor/resize" element={<ProtectedRoute><ResizerPage /></ProtectedRoute>} />
+        <Route path="/editor/compress" element={<ProtectedRoute><CompressorPage /></ProtectedRoute>} />
+        <Route path="/editor/filters" element={<ProtectedRoute><FiltersPage /></ProtectedRoute>} />
+        <Route path="/editor/convert" element={<ProtectedRoute><ConverterPage /></ProtectedRoute>} />
+        <Route path="/my-images" element={<ProtectedRoute><MyImagesPage /></ProtectedRoute>} />
+        <Route path="/billing" element={<ProtectedRoute><BillingPage /></ProtectedRoute>} />
+        <Route path="/payment" element={<ProtectedRoute><PaymentPage /></ProtectedRoute>} />
+        <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
+
+        {/* 404 Fallback */}
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
       <Toast />
     </>

@@ -1,16 +1,31 @@
 import axiosClient from './axiosClient';
 
-// Organized API layer for future Node/Express + MongoDB backend integration.
+const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+
 export const authAPI = {
-  googleLogin: (credential) => axiosClient.post('/auth/google', { credential }),
+  signup: (payload) => axiosClient.post('/auth/signup', payload),
+  login: (payload) => axiosClient.post('/auth/login', payload),
   logout: () => axiosClient.post('/auth/logout'),
   getMe: () => axiosClient.get('/auth/me'),
-  updateProfile: (payload) => axiosClient.patch('/users/profile', payload),
+  googleAuthUrl: `${API_BASE}/auth/google`,
+};
+
+export const userAPI = {
+  getProfile: () => axiosClient.get('/users/profile'),
+  updateProfile: (payload) => axiosClient.put('/users/profile', payload),
+  updateAvatar: (formData) =>
+    axiosClient.put('/users/avatar', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    }),
+  changePassword: (payload) => axiosClient.put('/users/password', payload),
+  getSettings: () => axiosClient.get('/users/settings'),
+  updateSettings: (payload) => axiosClient.put('/users/settings', payload),
+  deleteAccount: () => axiosClient.delete('/users/account', { data: { confirm: 'DELETE' } }),
 };
 
 export const imageAPI = {
   removeBackground: (formData) =>
-    axiosClient.post('/images/bg-remove', formData, {
+    axiosClient.post('/images/remove-background', formData, {
       headers: { 'Content-Type': 'multipart/form-data' },
     }),
   resize: (formData) =>
@@ -21,23 +36,44 @@ export const imageAPI = {
     axiosClient.post('/images/compress', formData, {
       headers: { 'Content-Type': 'multipart/form-data' },
     }),
-  applyFilter: (formData) =>
-    axiosClient.post('/images/filter', formData, {
+  applyFilters: (formData) =>
+    axiosClient.post('/images/filters', formData, {
       headers: { 'Content-Type': 'multipart/form-data' },
     }),
   convertFormat: (formData) =>
     axiosClient.post('/images/convert', formData, {
       headers: { 'Content-Type': 'multipart/form-data' },
     }),
-  listHistory: (params) => axiosClient.get('/images', { params }),
-  deleteImage: (id) => axiosClient.delete(`/images/${id}`),
+  listImages: (params) => axiosClient.get('/images', { params }),
+  getStats: () => axiosClient.get('/images/stats'),
+  getById: (id) => axiosClient.get(`/images/${id}`),
+  deleteById: (id) => axiosClient.delete(`/images/${id}`),
+  bulkDelete: (imageIds) => axiosClient.post('/images/bulk-delete', { imageIds }),
+};
+
+export const dashboardAPI = {
+  getOverview: () => axiosClient.get('/dashboard/overview'),
+  getActivity: (params) => axiosClient.get('/dashboard/activity', { params }),
+  getUsage: () => axiosClient.get('/dashboard/usage'),
+};
+
+export const subscriptionAPI = {
+  getPlans: () => axiosClient.get('/subscriptions/plans'),
+  getCurrent: () => axiosClient.get('/subscriptions/current'),
+  getUsage: () => axiosClient.get('/subscriptions/usage'),
+  upgrade: (payload) => axiosClient.post('/subscriptions/upgrade', payload),
+  downgrade: (payload) => axiosClient.post('/subscriptions/downgrade', payload),
+  cancel: () => axiosClient.post('/subscriptions/cancel'),
+};
+
+export const paymentAPI = {
+  createOrder: (payload) => axiosClient.post('/payments/create-order', payload),
+  verifyPayment: (payload) => axiosClient.post('/payments/verify', payload),
+  getHistory: (params) => axiosClient.get('/payments/history', { params }),
+  getById: (id) => axiosClient.get(`/payments/${id}`),
 };
 
 export const billingAPI = {
-  getPlans: () => axiosClient.get('/subscriptions/plans'),
-  getMySubscription: () => axiosClient.get('/subscriptions/me'),
-  downgrade: (planCode) => axiosClient.post('/subscriptions/downgrade', { planCode }),
-  createOrder: (planCode) => axiosClient.post('/payments/create-order', { planCode }),
-  verifyPayment: (payload) => axiosClient.post('/payments/verify', payload),
-  getPaymentHistory: () => axiosClient.get('/payments/history'),
+  getHistory: (params) => axiosClient.get('/billing/history', { params }),
+  getById: (id) => axiosClient.get(`/billing/${id}`),
 };
