@@ -1,0 +1,15 @@
+export const ROUTES = {
+  HOME: '/',
+  LOGIN: '/login',
+  SIGNUP: '/signup',
+  DASHBOARD: '/dashboard',
+  BG_REMOVE: '/editor/bg-remove',
+  RESIZE: '/editor/resize',
+  COMPRESS: '/editor/compress',
+  FILTERS: '/editor/filters',
+  CONVERT: '/editor/convert',
+  MY_IMAGES: '/my-images',
+  BILLING: '/billing',
+  PAYMENT: '/payment',
+  SETTINGS: '/settings',
+};

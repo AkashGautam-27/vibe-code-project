@@ -1,0 +1,630 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PixelCraft AI — Transform Your Images with AI Magic</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-purple': '#5B4BFF',
+        'brand-blue': '#3B82F6',
+        'brand-cyan': '#06B6D4',
+        'brand-violet': '#8B5CF6',
+        'success': '#10B981',
+        'on-success': '#052E16',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'warning-container': '#78350F',
+        'on-warning-container': '#FDE68A',
+        'light-primary': '#4129E7',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#5B4BFF',
+        'light-on-primary-container': '#EDE9FF',
+        'light-secondary': '#00687A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#57DFFE',
+        'light-on-secondary-container': '#006172',
+        'light-tertiary': '#612ACA',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#7A49E4',
+        'light-on-tertiary-container': '#F2E8FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#171B2A',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D6D9EF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FF',
+        'light-surface-container': '#EBEDFF',
+        'light-surface-container-high': '#E4E7FD',
+        'light-surface-container-highest': '#DFE1F7',
+        'light-on-surface': '#171B2A',
+        'light-surface-variant': '#E4E0F6',
+        'light-on-surface-variant': '#464556',
+        'light-outline': '#777588',
+        'light-outline-variant': '#C7C4D9',
+        'light-inverse-surface': '#2C3040',
+        'light-inverse-on-surface': '#EFF0FF',
+        'light-inverse-primary': '#C4C0FF',
+        'dark-primary': '#C4C0FF',
+        'dark-on-primary': '#2200A3',
+        'dark-primary-container': '#5B4BFF',
+        'dark-on-primary-container': '#EDE9FF',
+        'dark-secondary': '#4CD7F6',
+        'dark-on-secondary': '#003640',
+        'dark-secondary-container': '#03B5D3',
+        'dark-on-secondary-container': '#00424E',
+        'dark-tertiary': '#D0BCFF',
+        'dark-on-tertiary': '#3C0091',
+        'dark-tertiary-container': '#7A49E4',
+        'dark-on-tertiary-container': '#F2E8FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F1322',
+        'dark-on-background': '#DFE1F7',
+        'dark-surface': '#0F1322',
+        'dark-surface-dim': '#090D1C',
+        'dark-surface-bright': '#353849',
+        'dark-surface-container-lowest': '#090D1C',
+        'dark-surface-container-low': '#171B2A',
+        'dark-surface-container': '#1B1F2F',
+        'dark-surface-container-high': '#252939',
+        'dark-surface-container-highest': '#303445',
+        'dark-on-surface': '#DFE1F7',
+        'dark-surface-variant': '#464556',
+        'dark-on-surface-variant': '#C7C4D9',
+        'dark-outline': '#918EA2',
+        'dark-outline-variant': '#464556',
+        'dark-inverse-surface': '#DFE1F7',
+        'dark-inverse-on-surface': '#2C3040',
+        'dark-inverse-primary': '#4E3BF3',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .checkerboard {
+      background-color: #1B1F2F;
+      background-image: linear-gradient(45deg, #252939 25%, transparent 25%), linear-gradient(-45deg, #252939 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #252939 75%), linear-gradient(-45deg, transparent 75%, #252939 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg h-16 flex items-center justify-between gap-4">
+      <a href="#home" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-9 h-9 rounded-DEFAULT bg-gradient-to-br from-light-primary to-light-tertiary-container flex items-center justify-center text-light-on-primary shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_fix_high</span>
+        </span>
+        <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface tracking-tight">PixelCraft AI</span>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6">
+        <a href="#home" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-dark-secondary transition-colors duration-state-change">Home</a>
+        <a href="#features" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Features</a>
+        <a href="#pricing" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Pricing</a>
+        <a href="#about" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">About</a>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-3">
+        <a href="../auth-login/Login.html" data-design-text-token="label-lg" class="font-label text-label-lg px-4 py-2 rounded-DEFAULT text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">Login</a>
+        <a href="../auth-signup/Signup.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-DEFAULT bg-gradient-to-r from-light-primary to-brand-purple text-light-on-primary shadow-md hover:opacity-95 transition-opacity duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Get Started</span>
+        </a>
+      </div>
+
+      <button type="button" id="mobile-menu-btn" aria-label="Toggle navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+      </button>
+    </div>
+
+    <div id="mobile-menu" hidden class="md:hidden border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low px-gutter-md py-gutter-md flex flex-col gap-3">
+      <a href="#home" class="font-label text-label-lg py-1.5 text-light-on-surface dark:text-dark-on-surface">Home</a>
+      <a href="#features" class="font-label text-label-lg py-1.5 text-light-on-surface-variant dark:text-dark-on-surface-variant">Features</a>
+      <a href="#pricing" class="font-label text-label-lg py-1.5 text-light-on-surface-variant dark:text-dark-on-surface-variant">Pricing</a>
+      <a href="#about" class="font-label text-label-lg py-1.5 text-light-on-surface-variant dark:text-dark-on-surface-variant">About</a>
+      <div class="pt-2 flex items-center gap-3 border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <a href="../auth-login/Login.html" class="font-label text-label-lg px-4 py-2 rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">Login</a>
+        <a href="../auth-signup/Signup.html" class="font-label text-label-lg px-4 py-2 rounded-DEFAULT bg-gradient-to-r from-light-primary to-brand-purple text-light-on-primary">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="py-16 lg:py-24 px-gutter-md sm:px-gutter-lg max-w-7xl mx-auto">
+      <div class="max-w-3xl mx-auto text-center flex flex-col items-center gap-6">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-dark-secondary">
+          <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">AI Studio 2.0 · Background, Resize, Compress &amp; Convert</span>
+        </span>
+
+        <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+          Transform Your Images with AI Magic.
+        </h1>
+
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-2xl text-pretty">
+          Remove backgrounds, resize, compress and enhance your images with powerful AI-powered editing tools.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+          <a href="../dashboard/Dashboard.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-DEFAULT bg-gradient-to-r from-light-primary to-brand-purple text-light-on-primary shadow-lg hover:opacity-95 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Start Editing Free</span>
+          </a>
+          <a href="#features" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-DEFAULT bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Features</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Large Image Editing Interface Preview with Before/After Comparison -->
+      <div class="mt-14 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant shadow-2xl overflow-hidden">
+        <!-- Studio Window Chrome -->
+        <div class="px-gutter-lg py-3 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="flex items-center gap-1.5" aria-hidden="true">
+              <span class="w-3 h-3 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant"></span>
+              <span class="w-3 h-3 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant"></span>
+              <span class="w-3 h-3 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant"></span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">studio / sneaker-campaign-04.png · 2400 × 1800 px</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">Cutout Ready · 1.2s</span>
+            <span class="px-2.5 py-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm tabular-nums">PNG · Alpha</span>
+          </div>
+        </div>
+
+        <!-- Studio Workspace Body -->
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- Interactive Before/After Comparison Stage -->
+          <div class="lg:col-span-8 p-gutter-lg flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-4">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Drag slider to compare Original vs AI Cutout</span>
+              <div class="flex items-center gap-2">
+                <button type="button" id="hero-reset-btn" class="px-3 py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">50 / 50 Split</button>
+              </div>
+            </div>
+
+            <div id="hero-compare-stage" class="relative w-full aspect-[16/10] rounded-lg overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant checkerboard select-none">
+              <!-- After (Cutout) -->
+              <img src="images/image_1.png" alt="Processed sneaker with clean background" class="absolute inset-0 w-full h-full object-cover">
+              <!-- Before (Original) clipped -->
+              <div id="hero-before-layer" class="absolute inset-0 overflow-hidden" style="width: 52%;">
+                <img src="images/image_2.png" alt="Original sneaker studio photo" class="w-full h-full object-cover max-w-none" style="width: 100%; height: 100%;">
+              </div>
+              <!-- Divider Handle -->
+              <div id="hero-divider" class="absolute top-0 bottom-0 w-0.5 bg-dark-secondary shadow-md pointer-events-none" style="left: 52%;">
+                <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container border-2 border-dark-secondary flex items-center justify-center shadow-lg">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">compare_arrows</span>
+                </div>
+              </div>
+              <!-- Labels -->
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-sm bg-dark-surface-container-lowest/90 text-dark-on-surface font-label text-label-sm">Original</span>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-sm bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">AI Cutout</span>
+              <input id="hero-compare-slider" type="range" min="5" max="95" value="52" aria-label="Before and after comparison slider" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-10">
+            </div>
+          </div>
+
+          <!-- Right Inspector Preview -->
+          <aside class="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-gutter-lg flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-5">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface mb-1">AI Cutout Controls</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Precision edge matting &amp; instant export</p>
+              </div>
+
+              <div class="p-3.5 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">layers_clear</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Subject Edge Feather</span>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-secondary tabular-nums">1.5 px</span>
+              </div>
+
+              <div class="flex flex-col gap-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Backdrop Fill</span>
+                <div class="grid grid-cols-5 gap-2">
+                  <span class="h-8 rounded-sm checkerboard border-2 border-dark-secondary" title="Transparent"></span>
+                  <span class="h-8 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant" title="White"></span>
+                  <span class="h-8 rounded-sm bg-dark-primary-container" title="Electric Purple"></span>
+                  <span class="h-8 rounded-sm bg-dark-secondary-container" title="Cyan"></span>
+                  <span class="h-8 rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant" title="Deep Navy"></span>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Original Size</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">3.84 MB</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Optimized WEBP</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">412 KB (-89%)</span>
+                </div>
+              </div>
+            </div>
+
+            <a href="../background-remover/BackgroundRemover.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-DEFAULT bg-gradient-to-r from-light-primary to-brand-purple text-light-on-primary font-label text-label-lg shadow-md hover:opacity-95 transition-opacity">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span data-design-text-token="label-lg">Open Full Editor</span>
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section (6 Cards) -->
+    <section id="features" class="py-16 px-gutter-md sm:px-gutter-lg max-w-7xl mx-auto">
+      <div class="max-w-2xl mb-12 flex flex-col gap-3">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-dark-secondary uppercase tracking-wider">Complete AI Toolkit</span>
+        <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface dark:text-dark-on-surface">Everything you need to ship visual assets faster</h2>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Six focused tools built into one unified dark-mode studio—no bloated menus or separate subscriptions.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+        <!-- 1. AI Background Remover -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-4">
+          <div class="w-11 h-11 rounded-md bg-dark-primary-container text-dark-on-primary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">layers_clear</span>
+          </div>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">AI Background Remover</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Isolate products, portraits, and logos with hair-level alpha precision and export clean transparent PNGs.</p>
+        </article>
+
+        <!-- 2. Image Resizer -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-4">
+          <div class="w-11 h-11 rounded-md bg-dark-secondary-container text-dark-on-secondary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">aspect_ratio</span>
+          </div>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Image Resizer</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Lock aspect ratios or snap to one-click presets for Instagram, YouTube thumbnails, X, and LinkedIn.</p>
+        </article>
+
+        <!-- 3. Image Compressor -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-4">
+          <div class="w-11 h-11 rounded-md bg-dark-tertiary-container text-dark-on-tertiary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">compress</span>
+          </div>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Image Compressor</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Shrink file weights by up to 85% with live quality sliders and side-by-side visual fidelity checks.</p>
+        </article>
+
+        <!-- 4. AI Image Filters -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-4">
+          <div class="w-11 h-11 rounded-md bg-dark-primary-container text-dark-on-primary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">tune</span>
+          </div>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">AI Image Filters</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Dial in brightness, contrast, saturation, blur, and sharpen—or apply curated studio LUT presets.</p>
+        </article>
+
+        <!-- 5. Image Format Converter -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-4">
+          <div class="w-11 h-11 rounded-md bg-dark-secondary-container text-dark-on-secondary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">transform</span>
+          </div>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Image Format Converter</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Convert seamlessly between JPG, PNG, WEBP, and AVIF with instant byte-size savings feedback.</p>
+        </article>
+
+        <!-- 6. Image History -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-4">
+          <div class="w-11 h-11 rounded-md bg-dark-tertiary-container text-dark-on-tertiary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">history</span>
+          </div>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Image History</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Every original and processed asset stays organized in My Images with operation filters and one-click re-download.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="py-16 px-gutter-md sm:px-gutter-lg max-w-7xl mx-auto">
+      <div class="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl">
+        <div class="text-center max-w-2xl mx-auto mb-12 flex flex-col gap-2">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">From raw upload to production-ready in four steps</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">No steep learning curve. Pick your tool and export in seconds.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-3">
+            <span class="material-symbols-outlined text-[28px] text-dark-secondary" aria-hidden="true">cloud_upload</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">1. Upload your image</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Drag and drop JPG, PNG, WEBP, or AVIF files up to 25 MB.</p>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-3">
+            <span class="material-symbols-outlined text-[28px] text-dark-primary" aria-hidden="true">handyman</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">2. Choose an editing tool</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Launch Background Remover, Resizer, Compressor, Filters, or Converter.</p>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-3">
+            <span class="material-symbols-outlined text-[28px] text-dark-tertiary" aria-hidden="true">sliders</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">3. Customize your image</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Adjust presets, backdrop colors, quality sliders, and compare live.</p>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-3">
+            <span class="material-symbols-outlined text-[28px] text-success" aria-hidden="true">download_done</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">4. Download your result</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Export full-resolution assets and access them anytime in My Images.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section (3 Cards) -->
+    <section id="pricing" class="py-16 px-gutter-md sm:px-gutter-lg max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12 flex flex-col gap-3">
+        <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface dark:text-dark-on-surface">Simple, credit-transparent pricing</h2>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Start free with 25 monthly credits, or upgrade as your catalog grows.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        <!-- Free Plan -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col justify-between gap-6">
+          <div class="flex flex-col gap-4">
+            <div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Free Plan</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">For quick personal edits and testing</p>
+            </div>
+            <div class="flex items-center gap-1">
+              <span data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface dark:text-dark-on-surface tabular-nums">$0</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">/ month</span>
+            </div>
+            <ul class="flex flex-col gap-3 pt-2 text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span><span>25 AI credits / month</span></li>
+              <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span><span>Standard export up to 1080p</span></li>
+              <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span><span>1 GB cloud image history</span></li>
+            </ul>
+          </div>
+          <a href="../auth-signup/Signup.html" class="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-DEFAULT bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors">Start Free</a>
+        </article>
+
+        <!-- Pro Plan (Highlighted) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-light-surface-container dark:bg-dark-surface-container border-2 border-brand-purple p-gutter-xl flex flex-col justify-between gap-6 shadow-xl">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Pro Plan</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">Most Popular</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">For creators, marketers, and stores</p>
+            <div class="flex items-center gap-1">
+              <span data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface dark:text-dark-on-surface tabular-nums">$14</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">/ month</span>
+            </div>
+            <ul class="flex flex-col gap-3 pt-2 text-body-md text-light-on-surface dark:text-dark-on-surface">
+              <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">check_circle</span><span>500 AI credits / month</span></li>
+              <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">check_circle</span><span>Full 4K &amp; AVIF / WEBP exports</span></li>
+              <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">check_circle</span><span>25 GB cloud image history</span></li>
+              <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">check_circle</span><span>Priority AI processing queue</span></li>
+            </ul>
+          </div>
+          <a href="../subscription/Subscription.html" class="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-DEFAULT bg-gradient-to-r from-light-primary to-brand-purple text-light-on-primary font-label text-label-lg shadow-md hover:opacity-95 transition-opacity">Choose Pro Plan</a>
+        </article>
+
+        <!-- Premium Plan -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col justify-between gap-6">
+          <div class="flex flex-col gap-4">
+            <div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Premium Plan</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">For high-volume teams and agencies</p>
+            </div>
+            <div class="flex items-center gap-1">
+              <span data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface dark:text-dark-on-surface tabular-nums">$39</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">/ month</span>
+            </div>
+            <ul class="flex flex-col gap-3 pt-2 text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span><span>2,500 AI credits / month</span></li>
+              <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span><span>100 GB cloud history &amp; folders</span></li>
+              <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span><span>API access &amp; Razorpay invoicing</span></li>
+            </ul>
+          </div>
+          <a href="../subscription/Subscription.html" class="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-DEFAULT bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors">Choose Premium</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Testimonials & About -->
+    <section id="about" class="py-16 px-gutter-md sm:px-gutter-lg max-w-7xl mx-auto">
+      <div class="mb-10">
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">Trusted by e-commerce teams and creators</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-4">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">&#34;We replaced three separate tools with PixelCraft AI. Cutouts and AVIF compression take half the time.&#34;</p>
+          <div class="flex items-center gap-3">
+            <img src="images/image_3.png" alt="Elena Vance" class="w-10 h-10 rounded-full object-cover">
+            <div>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Elena Vance</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Creative Lead, Kinetix Store</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-4">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">&#34;The YouTube thumbnail resizer and live filter presets save me at least four hours every single week.&#34;</p>
+          <div class="flex items-center gap-3">
+            <img src="images/image_4.png" alt="Marcus Chen" class="w-10 h-10 rounded-full object-cover">
+            <div>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Marcus Chen</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tech Creator, 480K Subscribers</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-4">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">&#34;Seeing the exact byte savings before downloading WEBP assets helped us cut our landing page load time.&#34;</p>
+          <div class="flex items-center gap-3">
+            <img src="images/image_5.png" alt="Nadia Kapoor" class="w-10 h-10 rounded-full object-cover">
+            <div>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Nadia Kapoor</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Frontend Architect, Veloce</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-16 px-gutter-md sm:px-gutter-lg max-w-4xl mx-auto">
+      <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-center mb-10">Frequently asked questions</h2>
+      <div class="flex flex-col gap-3">
+        <details class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md" open>
+          <summary class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface cursor-pointer">How do AI credits work?</summary>
+          <p class="mt-2 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Each AI background removal uses 1 credit. Resizing, compressing, applying filters, and converting formats are unlimited on Pro and Premium plans.</p>
+        </details>
+        <details class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md">
+          <summary class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface cursor-pointer">Which export formats are supported?</summary>
+          <p class="mt-2 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">You can export in PNG (with alpha transparency), JPG, WEBP, and AVIF directly from any editor or from My Images.</p>
+        </details>
+        <details class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md">
+          <summary class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface cursor-pointer">Can I upgrade or cancel anytime?</summary>
+          <p class="mt-2 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Yes. Switch between Free, Pro, and Premium plans anytime from the Subscription page with instant Razorpay billing.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="py-16 px-gutter-md sm:px-gutter-lg max-w-7xl mx-auto">
+      <div class="rounded-xl bg-gradient-to-r from-light-primary to-light-tertiary-container p-gutter-xl text-center flex flex-col items-center gap-5 shadow-xl">
+        <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-primary max-w-2xl">Ready to upgrade your visual workflow?</h2>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-primary-container max-w-xl">Join thousands of creators editing, resizing, and optimizing images in seconds.</p>
+        <a href="../dashboard/Dashboard.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-DEFAULT bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg shadow-md hover:opacity-95 transition-opacity">
+          <span>Start Editing Free</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest py-12 px-gutter-md sm:px-gutter-lg">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-DEFAULT bg-gradient-to-br from-light-primary to-light-tertiary-container flex items-center justify-center text-light-on-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_fix_high</span>
+        </span>
+        <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">PixelCraft AI</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-6 text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <a href="#features" class="hover:text-light-on-surface dark:hover:text-dark-on-surface">Features</a>
+        <a href="#pricing" class="hover:text-light-on-surface dark:hover:text-dark-on-surface">Pricing</a>
+        <a href="../auth-login/Login.html" class="hover:text-light-on-surface dark:hover:text-dark-on-surface">Login</a>
+        <a href="../dashboard/Dashboard.html" class="hover:text-light-on-surface dark:hover:text-dark-on-surface">Dashboard</a>
+      </div>
+      <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">© 2026 PixelCraft AI. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          mobileMenu.hidden = !mobileMenu.hidden;
+        });
+      }
+      var slider = document.getElementById('hero-compare-slider');
+      var beforeLayer = document.getElementById('hero-before-layer');
+      var divider = document.getElementById('hero-divider');
+      var resetBtn = document.getElementById('hero-reset-btn');
+      function updateSplit(val) {
+        beforeLayer.style.width = val + '%';
+        divider.style.left = val + '%';
+      }
+      if (slider) {
+        slider.addEventListener('input', function (e) { updateSplit(e.target.value); });
+      }
+      if (resetBtn && slider) {
+        resetBtn.addEventListener('click', function () { slider.value = 50; updateSplit(50); });
+      }
+    })();
+  </script>
+
+
+</body></html>
