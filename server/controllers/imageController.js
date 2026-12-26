@@ -5,7 +5,7 @@ const { uploadBufferToCloudinary } = require('../config/cloudinary');
 const {
   uploadOriginal,
   applyCloudinaryTransform,
-  callRemoveBgAPI,
+  callClearBackdropAPI,
   saveImageRecordAndUsage,
 } = require('../services/imageProcessingService');
 
@@ -13,7 +13,7 @@ const removeBackground = asyncHandler(async (req, res, next) => {
   if (!req.file) return next(new ApiError(400, 'Image file is required.'));
 
   const original = await uploadOriginal(req.file, req.user._id, 'bg-removal');
-  const outputBuffer = await callRemoveBgAPI(req.file, req.body.bgColor);
+  const outputBuffer = await callClearBackdropAPI(req.file, req.body.bgColor);
   const processed = await uploadBufferToCloudinary(
     outputBuffer,
     `pixelcraft/${req.user._id}/bg-removal/processed`

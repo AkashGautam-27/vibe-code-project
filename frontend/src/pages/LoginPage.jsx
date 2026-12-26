@@ -1,29 +1,36 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
-import { Mail, Lock, ArrowRight } from 'lucide-react';
+import { Mail, Lock, ArrowRight, Loader2 } from 'lucide-react';
 import Logo from '../components/Logo';
 import { loginSuccess } from '../features/authSlice';
 import { showToast } from '../features/appSlice';
-import { INITIAL_USER } from '../utils/mockData';
+import { authAPI } from '../services/api';
 
 export default function LoginPage() {
-  const [email, setEmail] = useState(INITIAL_USER.email);
-  const [password, setPassword] = useState('••••••••••');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
-    dispatch(loginSuccess({ ...INITIAL_USER, email }));
-    dispatch(showToast({ type: 'success', message: 'Signed in successfully (Demo Mode).' }));
-    navigate('/dashboard');
+    setLoading(true);
+    try {
+      const res = await authAPI.login({ email, password });
+      dispatch(loginSuccess(res.data?.user));
+      dispatch(showToast({ type: 'success', message: 'Signed in successfully.' }));
+      navigate('/dashboard');
+    } catch (err) {
+      dispatch(showToast({ type: 'error', message: err.message || 'Invalid email or password.' }));
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleGoogleLogin = () => {
-    dispatch(loginSuccess(INITIAL_USER));
-    dispatch(showToast({ type: 'success', message: 'Signed in with Google (Demo Mode).' }));
-    navigate('/dashboard');
+    window.location.href = authAPI.googleAuthUrl;
   };
 
   return (
@@ -64,6 +71,7 @@ export default function LoginPage() {
               <input
                 type="email"
                 required
+                placeholder="you@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="w-full pl-9 pr-3 py-2.5 rounded-md bg-dark-surface-container border border-dark-outline-variant text-sm text-white focus:outline-none focus:border-brand-purple"
@@ -79,6 +87,7 @@ export default function LoginPage() {
               <input
                 type="password"
                 required
+                placeholder="Enter your password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="w-full pl-9 pr-3 py-2.5 rounded-md bg-dark-surface-container border border-dark-outline-variant text-sm text-white focus:outline-none focus:border-brand-purple"
@@ -87,9 +96,10 @@ export default function LoginPage() {
           </div>
           <button
             type="submit"
-            className="w-full py-2.5 rounded-md bg-brand-purple hover:bg-brand-violet text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
+            disabled={loading}
+            className="w-full py-2.5 rounded-md bg-brand-purple hover:bg-brand-violet disabled:opacity-50 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
           >
-            Sign In <ArrowRight className="w-4 h-4" />
+            {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <>Sign In <ArrowRight className="w-4 h-4" /></>}
           </button>
         </form>
 

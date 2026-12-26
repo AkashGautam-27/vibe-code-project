@@ -22,31 +22,52 @@ async function applyCloudinaryTransform(publicId, userId, tool, transformation) 
   return result;
 }
 
-async function callRemoveBgAPI(file, bgColor) {
-  if (!env.REMOVE_BG_API_KEY) {
-    throw new ApiError(503, 'Remove.bg API key is not configured on the server.');
+async function callClearBackdropAPI(file, bgColor) {
+  if (!env.CLEARBACKDROP_API_KEY) {
+    throw new ApiError(503, 'ClearBackdrop API key is not configured on the server.');
   }
 
   const formData = new FormData();
   formData.append('image_file', new Blob([file.buffer], { type: file.mimetype }), file.originalname);
-  formData.append('size', 'auto');
   if (bgColor && /^#[0-9A-Fa-f]{6}$/.test(bgColor)) {
-    formData.append('bg_color', bgColor.replace('#', ''));
+    formData.append('bg_color', bgColor);
   }
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 30000);
 
   try {
-    const response = await fetch('https://api.remove.bg/v1.0/removebg', {
+    const response = await fetch('https://clearbackdrop.com/api/v1/remove-background', {
       method: 'POST',
-      headers: { 'X-Api-Key': env.REMOVE_BG_API_KEY },
+      headers: {
+        Authorization: `Bearer ${env.CLEARBACKDROP_API_KEY}`,
+      },
       body: formData,
       signal: controller.signal,
     });
 
     if (!response.ok) {
-      throw new ApiError(502, `Background removal provider error (${response.status}).`);
+      const errorText = await response.text().catch(() => '');
+      throw new ApiError(
+        502,
+        `ClearBackdrop API error (${response.status})${errorText ? `: ${errorText.slice(0, 200)}` : '.'}`
+      );
+    }
+
+    const contentType = response.headers.get('content-type') || '';
+    if (contentType.includes('application/json')) {
+      const data = await response.json();
+      if (data.image_base64) {
+        return Buffer.from(data.image_base64, 'base64');
+      }
+      if (data.image_url || data.url) {
+        const imgRes = await fetch(data.image_url || data.url);
+        if (!imgRes.ok) {
+          throw new ApiError(502, 'Failed to download processed image from ClearBackdrop.');
+        }
+        return Buffer.from(await imgRes.arrayBuffer());
+      }
+      throw new ApiError(502, 'Unexpected JSON response format from ClearBackdrop API.');
     }
 
     const arrayBuffer = await response.arrayBuffer();
@@ -92,6 +113,6 @@ async function saveImageRecordAndUsage({ userId, file, original, processed, tool
 module.exports = {
   uploadOriginal,
   applyCloudinaryTransform,
-  callRemoveBgAPI,
+  callClearBackdropAPI,
   saveImageRecordAndUsage,
 };

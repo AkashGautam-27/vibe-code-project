@@ -87,6 +87,4 @@ userSchema.methods.comparePassword = function comparePassword(candidatePassword)
   return bcrypt.compare(candidatePassword, this.password);
 };
 
-userSchema.index({ googleId: 1 }, { sparse: true });
-
 module.exports = mongoose.model('User', userSchema);

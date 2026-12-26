@@ -1,18 +1,17 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { INITIAL_USER } from '../utils/mockData';
 
 const authSlice = createSlice({
   name: 'auth',
   initialState: {
-    user: INITIAL_USER,
-    isAuthenticated: true,
+    user: null,
+    isAuthenticated: false,
     loading: false,
     error: null,
   },
   reducers: {
     loginSuccess: (state, action) => {
-      state.user = action.payload || INITIAL_USER;
-      state.isAuthenticated = true;
+      state.user = action.payload;
+      state.isAuthenticated = Boolean(action.payload);
       state.loading = false;
       state.error = null;
     },

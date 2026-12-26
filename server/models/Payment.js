@@ -47,6 +47,5 @@ const paymentSchema = new mongoose.Schema(
 );
 
 paymentSchema.index({ userId: 1, createdAt: -1 });
-paymentSchema.index({ razorpayPaymentId: 1 }, { sparse: true });
 
 module.exports = mongoose.model('Payment', paymentSchema);

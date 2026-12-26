@@ -61,7 +61,7 @@ export default function BgRemoverPage() {
   return (
     <AppLayout
       title="AI Background Remover"
-      subtitle="Powered by Remove.bg API — transparent PNG or custom solid backgrounds."
+      subtitle="Powered by ClearBackdrop API — transparent PNG or custom solid backgrounds."
     >
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6">
         <div className="space-y-4">
