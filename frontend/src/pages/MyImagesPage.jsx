@@ -14,6 +14,7 @@ import {
 import AppLayout from '../components/AppLayout';
 import { Badge, Button, ConfirmDialog, EmptyState, Modal } from '../components/ui';
 import { deleteImage, showToast } from '../features/appSlice';
+import { downloadDataUrl } from '../utils/format';
 
 const OP_FILTERS = ['all', 'bg-removal', 'resize', 'compress', 'filter', 'convert'];
 const FORMAT_FILTERS = ['all', 'PNG', 'JPG', 'WEBP', 'AVIF'];
@@ -269,7 +270,23 @@ export default function MyImagesPage() {
                       <Eye className="w-3.5 h-3.5" /> Details
                     </button>
                     <button
-                      onClick={() => dispatch(showToast({ type: 'success', message: `Downloading ${img.name} (mock)` }))}
+                      onClick={async () => {
+                        const url = img.outputUrl || img.imageUrl;
+                        if (!url) {
+                          dispatch(showToast({ type: 'error', message: 'Image URL not available.' }));
+                          return;
+                        }
+                        try {
+                          const res = await fetch(url);
+                          const blob = await res.blob();
+                          const blobUrl = URL.createObjectURL(blob);
+                          downloadDataUrl(blobUrl, img.name);
+                          URL.revokeObjectURL(blobUrl);
+                          dispatch(showToast({ type: 'success', message: `Downloaded ${img.name}` }));
+                        } catch {
+                          window.open(url, '_blank', 'noopener,noreferrer');
+                        }
+                      }}
                       className="p-1.5 rounded bg-dark-surface-container hover:bg-dark-surface-bright text-dark-on-surface-variant hover:text-white"
                       aria-label={`Download ${img.name}`}
                     >
@@ -365,7 +382,23 @@ export default function MyImagesPage() {
               <Button
                 variant="primary"
                 size="sm"
-                onClick={() => dispatch(showToast({ type: 'success', message: `Downloading ${activeImage.name} (mock)` }))}
+                onClick={async () => {
+                  const url = activeImage.outputUrl || activeImage.imageUrl;
+                  if (!url) {
+                    dispatch(showToast({ type: 'error', message: 'Image URL not available.' }));
+                    return;
+                  }
+                  try {
+                    const res = await fetch(url);
+                    const blob = await res.blob();
+                    const blobUrl = URL.createObjectURL(blob);
+                    downloadDataUrl(blobUrl, activeImage.name);
+                    URL.revokeObjectURL(blobUrl);
+                    dispatch(showToast({ type: 'success', message: `Downloaded ${activeImage.name}` }));
+                  } catch {
+                    window.open(url, '_blank', 'noopener,noreferrer');
+                  }
+                }}
               >
                 <Download className="w-3.5 h-3.5" /> Download
               </Button>

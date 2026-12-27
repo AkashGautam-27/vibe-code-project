@@ -198,7 +198,31 @@ export default function BillingPage() {
                   </td>
                   <td className="px-5 py-3 text-right">
                     <button
-                      onClick={() => dispatch(showToast({ type: 'info', message: `Downloading invoice ${p.id} (mock)` }))}
+                      onClick={() => {
+                        const invoiceText = [
+                          'PIXELCRAFT AI - PAYMENT INVOICE',
+                          '================================',
+                          `Invoice ID: ${p.id}`,
+                          `Date: ${p.date}`,
+                          `Plan: ${p.plan}`,
+                          `Amount: ${p.amount}`,
+                          `Payment Method: ${p.method}`,
+                          `Status: ${p.status}`,
+                          `Customer: ${user?.name || ''} (${user?.email || ''})`,
+                          '================================',
+                          'Thank you for using PixelCraft AI!',
+                        ].join('\n');
+                        const blob = new Blob([invoiceText], { type: 'text/plain;charset=utf-8' });
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = `PixelCraft-Invoice-${p.id}.txt`;
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        URL.revokeObjectURL(url);
+                        dispatch(showToast({ type: 'success', message: `Invoice ${p.id} downloaded.` }));
+                      }}
                       className="inline-flex items-center gap-1 text-xs font-medium text-dark-secondary hover:underline"
                     >
                       <Download className="w-3.5 h-3.5" /> PDF
