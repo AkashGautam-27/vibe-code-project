@@ -17,8 +17,23 @@ export default function SettingsPage() {
   const [email] = useState(user?.email || 'aarav.sharma@pixelcraft.ai');
 
   // Preferences
-  const [themePref, setThemePref] = useState('dark');
+  const [themePref, setThemePref] = useState(() => localStorage.getItem('pixelcraft-theme') || 'dark');
   const [language, setLanguage] = useState('en');
+
+  const applyTheme = (value) => {
+    setThemePref(value);
+    localStorage.setItem('pixelcraft-theme', value);
+    const root = document.documentElement;
+    if (value === 'dark') {
+      root.classList.add('dark');
+    } else if (value === 'light') {
+      root.classList.remove('dark');
+    } else {
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      root.classList.toggle('dark', prefersDark);
+    }
+    dispatch(showToast({ type: 'success', message: `Theme changed to ${value}.` }));
+  };
 
   // Security
   const [currentPw, setCurrentPw] = useState('');
@@ -98,11 +113,16 @@ export default function SettingsPage() {
 
           <form onSubmit={handleSaveProfile} className="space-y-5">
             <div className="flex flex-wrap items-center gap-4">
-              <Avatar initials={user?.avatar || 'AS'} size="lg" />
+              <Avatar
+                src={user?.avatar?.startsWith('http') ? user.avatar : ''}
+                initials={(user?.name || 'U').slice(0, 2).toUpperCase()}
+                alt={user?.name || 'User'}
+                size="lg"
+              />
               <div>
                 <div className="flex items-center gap-2">
                   <h3 className="text-base font-semibold text-white">{user?.name}</h3>
-                  <Badge variant="primary" className="capitalize">{user?.activePlan || 'free'} plan</Badge>
+                  <Badge variant="primary" className="capitalize">{user?.subscription?.plan || user?.activePlan || 'free'} plan</Badge>
                 </div>
                 <p className="text-xs text-dark-outline mt-0.5">
                   Member since {user?.memberSince || ''}
@@ -138,7 +158,7 @@ export default function SettingsPage() {
             <Select
               label="Theme"
               value={themePref}
-              onChange={(e) => setThemePref(e.target.value)}
+              onChange={(e) => applyTheme(e.target.value)}
               options={[
                 { value: 'dark', label: 'Dark (Recommended)' },
                 { value: 'light', label: 'Light' },

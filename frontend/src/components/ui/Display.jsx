@@ -19,17 +19,22 @@ export function Badge({ children, variant = 'neutral', className = '' }) {
   );
 }
 
-export function Avatar({ initials = 'PC', size = 'md', className = '' }) {
+export function Avatar({ initials = 'PC', src = '', alt = 'User avatar', size = 'md', className = '' }) {
   const sizes = {
     sm: 'w-8 h-8 text-xs',
     md: 'w-10 h-10 text-sm',
     lg: 'w-14 h-14 text-lg',
   };
+  const imageUrl = src || (typeof initials === 'string' && initials.startsWith('http') ? initials : '');
   return (
     <div
-      className={`rounded-full bg-gradient-to-br from-brand-purple to-brand-cyan text-white font-bold flex items-center justify-center shrink-0 ${sizes[size] || sizes.md} ${className}`}
+      className={`rounded-full overflow-hidden bg-gradient-to-br from-brand-purple to-brand-cyan text-white font-bold flex items-center justify-center shrink-0 ${sizes[size] || sizes.md} ${className}`}
     >
-      {initials}
+      {imageUrl ? (
+        <img src={imageUrl} alt={alt} className="w-full h-full object-cover" />
+      ) : (
+        initials
+      )}
     </div>
   );
 }
