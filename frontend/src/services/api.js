@@ -76,4 +76,6 @@ export const paymentAPI = {
 export const billingAPI = {
   getHistory: (params) => axiosClient.get('/billing/history', { params }),
   getById: (id) => axiosClient.get(`/billing/${id}`),
+  downloadInvoice: (id) =>
+    axiosClient.get(`/billing/${id}/invoice`, { responseType: 'blob' }),
 };
