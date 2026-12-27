@@ -133,8 +133,16 @@ export default function DashboardPage() {
             key={img.id}
             className="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant/50 overflow-hidden hover:border-dark-outline transition-colors"
           >
-            <div className={`h-32 bg-gradient-to-br ${img.accent} flex items-center justify-center relative`}>
-              <ImageIcon className="w-9 h-9 text-white/60" />
+            <div className={`h-32 bg-gradient-to-br ${img.accent} flex items-center justify-center relative overflow-hidden`}>
+              {img.outputUrl || img.imageUrl ? (
+                <img
+                  src={img.outputUrl || img.imageUrl}
+                  alt={img.name}
+                  className="w-full h-full object-contain checkerboard"
+                />
+              ) : (
+                <ImageIcon className="w-9 h-9 text-white/60" />
+              )}
               <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-dark-surface-container-lowest/80 text-[11px] font-mono text-white uppercase">
                 {img.operation}
               </span>

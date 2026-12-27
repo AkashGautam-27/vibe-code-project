@@ -115,7 +115,7 @@ export default function AppLayout({ title, subtitle, children }) {
       </div>
 
       {/* User Footer */}
-      <div className="p-3 border-t border-dark-outline-variant/40 flex items-center gap-3">
+      <div className="p-3 flex items-center gap-3">
         <div className="w-9 h-9 rounded-full bg-gradient-to-br from-brand-purple to-brand-cyan flex items-center justify-center text-xs font-bold text-white shrink-0">
           {user?.avatar?.startsWith('http') ? (
             <img src={user.avatar} alt={user?.name || 'User'} className="w-full h-full rounded-full object-cover" />

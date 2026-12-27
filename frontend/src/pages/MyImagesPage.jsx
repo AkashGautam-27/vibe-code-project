@@ -224,8 +224,16 @@ export default function MyImagesPage() {
                   isSelected ? 'border-brand-cyan ring-1 ring-brand-cyan/40' : 'border-dark-outline-variant/50'
                 }`}
               >
-                <div className={`h-36 bg-gradient-to-br ${img.accent} flex items-center justify-center relative`}>
-                  <ImageIcon className="w-10 h-10 text-white/60" />
+                <div className={`h-36 bg-gradient-to-br ${img.accent} flex items-center justify-center relative overflow-hidden`}>
+                  {img.outputUrl || img.imageUrl ? (
+                    <img
+                      src={img.outputUrl || img.imageUrl}
+                      alt={img.name}
+                      className="w-full h-full object-contain checkerboard"
+                    />
+                  ) : (
+                    <ImageIcon className="w-10 h-10 text-white/60" />
+                  )}
                   <button
                     onClick={() => toggleSelect(img.id)}
                     className="absolute top-2.5 left-2.5 p-1 rounded bg-dark-surface-container-lowest/80 text-white"
