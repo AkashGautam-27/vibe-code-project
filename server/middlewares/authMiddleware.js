@@ -1,7 +1,7 @@
-const User = require('../models/User');
-const ApiError = require('../utils/ApiError');
-const asyncHandler = require('../utils/asyncHandler');
-const { COOKIE_NAME, verifyToken } = require('../utils/jwt');
+import User from '../models/User.js';
+import ApiError from '../utils/ApiError.js';
+import asyncHandler from '../utils/asyncHandler.js';
+import { COOKIE_NAME, verifyToken } from '../utils/jwt.js';
 
 const authMiddleware = asyncHandler(async (req, res, next) => {
   const token = req.cookies?.[COOKIE_NAME];
@@ -25,4 +25,4 @@ const authMiddleware = asyncHandler(async (req, res, next) => {
   next();
 });
 
-module.exports = authMiddleware;
+export default authMiddleware;

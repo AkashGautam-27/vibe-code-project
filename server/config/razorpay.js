@@ -1,9 +1,9 @@
-const Razorpay = require('razorpay');
-const env = require('./env');
+import Razorpay from 'razorpay';
+import env from './env.js';
 
 let instance = null;
 
-function getRazorpayInstance() {
+export function getRazorpayInstance() {
   if (!env.RAZORPAY_KEY_ID || !env.RAZORPAY_KEY_SECRET) {
     return null;
   }
@@ -15,5 +15,3 @@ function getRazorpayInstance() {
   }
   return instance;
 }
-
-module.exports = { getRazorpayInstance };

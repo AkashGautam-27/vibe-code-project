@@ -1,7 +1,11 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Routes, Route } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
+import { Loader2 } from 'lucide-react';
 import Toast from './components/Toast';
 import ProtectedRoute from './components/ProtectedRoute';
+import { authAPI } from './services/api';
+import { loginSuccess, logout } from './features/authSlice';
 import LandingPage from './pages/LandingPage';
 import FeaturesPage from './pages/FeaturesPage';
 import PricingPage from './pages/PricingPage';
@@ -20,6 +24,37 @@ import SettingsPage from './pages/SettingsPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 export default function App() {
+  const dispatch = useDispatch();
+  const [checkingAuth, setCheckingAuth] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    authAPI
+      .getMe()
+      .then((res) => {
+        if (active && res.data?.user) {
+          dispatch(loginSuccess(res.data.user));
+        }
+      })
+      .catch(() => {
+        if (active) dispatch(logout());
+      })
+      .finally(() => {
+        if (active) setCheckingAuth(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [dispatch]);
+
+  if (checkingAuth) {
+    return (
+      <div className="min-h-screen bg-dark-background flex items-center justify-center">
+        <Loader2 className="w-8 h-8 animate-spin text-brand-purple" />
+      </div>
+    );
+  }
+
   return (
     <>
       <Routes>

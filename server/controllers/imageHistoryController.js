@@ -1,10 +1,10 @@
-const mongoose = require('mongoose');
-const Image = require('../models/Image');
-const User = require('../models/User');
-const ApiError = require('../utils/ApiError');
-const ApiResponse = require('../utils/ApiResponse');
-const asyncHandler = require('../utils/asyncHandler');
-const { deleteFromCloudinary } = require('../config/cloudinary');
+import mongoose from 'mongoose';
+import Image from '../models/Image.js';
+import User from '../models/User.js';
+import ApiError from '../utils/ApiError.js';
+import ApiResponse from '../utils/ApiResponse.js';
+import asyncHandler from '../utils/asyncHandler.js';
+import { deleteFromCloudinary } from '../config/cloudinary.js';
 
 function escapeRegex(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -16,7 +16,7 @@ async function cleanupImageAssets(image) {
   await Promise.allSettled(uniqueIds.map((id) => deleteFromCloudinary(id)));
 }
 
-const getImages = asyncHandler(async (req, res) => {
+export const getImages = asyncHandler(async (req, res) => {
   const page = Math.max(1, Number(req.query.page) || 1);
   const limit = Math.min(50, Math.max(1, Number(req.query.limit) || 12));
   const { search, editingTool, outputFormat, status, sort } = req.query;
@@ -55,7 +55,7 @@ const getImages = asyncHandler(async (req, res) => {
   );
 });
 
-const getImageById = asyncHandler(async (req, res, next) => {
+export const getImageById = asyncHandler(async (req, res, next) => {
   const { id } = req.params;
   if (!mongoose.isValidObjectId(id)) {
     return next(new ApiError(400, 'Invalid image ID.'));
@@ -69,7 +69,7 @@ const getImageById = asyncHandler(async (req, res, next) => {
   return res.status(200).json(new ApiResponse(200, 'Image fetched successfully', { image }));
 });
 
-const deleteImageById = asyncHandler(async (req, res, next) => {
+export const deleteImageById = asyncHandler(async (req, res, next) => {
   const { id } = req.params;
   if (!mongoose.isValidObjectId(id)) {
     return next(new ApiError(400, 'Invalid image ID.'));
@@ -95,7 +95,7 @@ const deleteImageById = asyncHandler(async (req, res, next) => {
   );
 });
 
-const bulkDeleteImages = asyncHandler(async (req, res, next) => {
+export const bulkDeleteImages = asyncHandler(async (req, res, next) => {
   const { imageIds } = req.body;
   if (!Array.isArray(imageIds) || imageIds.length === 0) {
     return next(new ApiError(400, 'imageIds must be a non-empty array.'));
@@ -129,7 +129,7 @@ const bulkDeleteImages = asyncHandler(async (req, res, next) => {
   );
 });
 
-const getImageStats = asyncHandler(async (req, res) => {
+export const getImageStats = asyncHandler(async (req, res) => {
   const userId = new mongoose.Types.ObjectId(req.user._id);
   const [summary] = await Image.aggregate([
     { $match: { userId } },
@@ -175,11 +175,3 @@ const getImageStats = asyncHandler(async (req, res) => {
     })
   );
 });
-
-module.exports = {
-  getImages,
-  getImageById,
-  deleteImageById,
-  bulkDeleteImages,
-  getImageStats,
-};

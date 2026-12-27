@@ -1,10 +1,10 @@
-const express = require('express');
-const authMiddleware = require('../middlewares/authMiddleware');
-const {
+import express from 'express';
+import authMiddleware from '../middlewares/authMiddleware.js';
+import {
   getOverview,
   getActivity,
   getUsageAnalytics,
-} = require('../controllers/dashboardController');
+} from '../controllers/dashboardController.js';
 
 const router = express.Router();
 
@@ -14,4 +14,4 @@ router.get('/overview', getOverview);
 router.get('/activity', getActivity);
 router.get('/usage', getUsageAnalytics);
 
-module.exports = router;
+export default router;

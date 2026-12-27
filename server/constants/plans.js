@@ -1,5 +1,4 @@
-// Centralized subscription plan definitions matching PIXELCRAFT_AI_PRD.md
-const PLANS = {
+export const PLANS = {
   free: {
     id: 'free',
     name: 'Free',
@@ -53,10 +52,8 @@ const PLANS = {
   },
 };
 
-const PLAN_ORDER = ['free', 'pro', 'premium'];
+export const PLAN_ORDER = ['free', 'pro', 'premium'];
 
-function getPlanConfig(planCode) {
+export function getPlanConfig(planCode) {
   return PLANS[planCode] || PLANS.free;
 }
-
-module.exports = { PLANS, PLAN_ORDER, getPlanConfig };

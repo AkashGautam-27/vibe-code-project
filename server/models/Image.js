@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const imageSchema = new mongoose.Schema(
   {
@@ -77,4 +77,4 @@ const imageSchema = new mongoose.Schema(
 imageSchema.index({ userId: 1, createdAt: -1 });
 imageSchema.index({ editingTool: 1 });
 
-module.exports = mongoose.model('Image', imageSchema);
+export default mongoose.model('Image', imageSchema);

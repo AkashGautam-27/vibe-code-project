@@ -1,21 +1,21 @@
-const express = require('express');
-const rateLimit = require('express-rate-limit');
-const authMiddleware = require('../middlewares/authMiddleware');
-const { imageUpload } = require('../middlewares/uploadMiddleware');
-const {
+import express from 'express';
+import rateLimit from 'express-rate-limit';
+import authMiddleware from '../middlewares/authMiddleware.js';
+import { imageUpload } from '../middlewares/uploadMiddleware.js';
+import {
   removeBackground,
   resizeImage,
   compressImage,
   applyFilters,
   convertFormat,
-} = require('../controllers/imageController');
-const {
+} from '../controllers/imageController.js';
+import {
   getImages,
   getImageById,
   deleteImageById,
   bulkDeleteImages,
   getImageStats,
-} = require('../controllers/imageHistoryController');
+} from '../controllers/imageHistoryController.js';
 
 const router = express.Router();
 
@@ -35,11 +35,10 @@ router.post('/compress', imageUpload.single('image'), compressImage);
 router.post('/filters', imageUpload.single('image'), applyFilters);
 router.post('/convert', imageUpload.single('image'), convertFormat);
 
-// Image History & Management (Phase 6)
 router.get('/', getImages);
 router.get('/stats', getImageStats);
 router.post('/bulk-delete', bulkDeleteImages);
 router.get('/:id', getImageById);
 router.delete('/:id', deleteImageById);
 
-module.exports = router;
+export default router;

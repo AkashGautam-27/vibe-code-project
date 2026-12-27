@@ -1,7 +1,7 @@
-const mongoose = require('mongoose');
-const env = require('./env');
+import mongoose from 'mongoose';
+import env from './env.js';
 
-async function connectDB() {
+export async function connectDB() {
   if (!env.MONGODB_URI) {
     console.warn('[DB] MONGODB_URI is not set. Skipping MongoDB connection.');
     return false;
@@ -26,7 +26,7 @@ async function connectDB() {
   }
 }
 
-function getDBStatus() {
+export function getDBStatus() {
   const states = {
     0: 'disconnected',
     1: 'connected',
@@ -35,5 +35,3 @@ function getDBStatus() {
   };
   return states[mongoose.connection.readyState] || 'unknown';
 }
-
-module.exports = { connectDB, getDBStatus };

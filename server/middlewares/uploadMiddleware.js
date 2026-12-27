@@ -1,10 +1,10 @@
-const multer = require('multer');
-const ApiError = require('../utils/ApiError');
+import multer from 'multer';
+import ApiError from '../utils/ApiError.js';
 
 const ALLOWED_AVATAR_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
 const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/avif'];
 
-const avatarUpload = multer({
+export const avatarUpload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 5 * 1024 * 1024 },
   fileFilter: (req, file, cb) => {
@@ -15,7 +15,7 @@ const avatarUpload = multer({
   },
 });
 
-const imageUpload = multer({
+export const imageUpload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 25 * 1024 * 1024 },
   fileFilter: (req, file, cb) => {
@@ -27,5 +27,3 @@ const imageUpload = multer({
     cb(null, true);
   },
 });
-
-module.exports = { avatarUpload, imageUpload };

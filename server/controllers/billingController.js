@@ -1,10 +1,10 @@
-const mongoose = require('mongoose');
-const Payment = require('../models/Payment');
-const ApiError = require('../utils/ApiError');
-const ApiResponse = require('../utils/ApiResponse');
-const asyncHandler = require('../utils/asyncHandler');
+import mongoose from 'mongoose';
+import Payment from '../models/Payment.js';
+import ApiError from '../utils/ApiError.js';
+import ApiResponse from '../utils/ApiResponse.js';
+import asyncHandler from '../utils/asyncHandler.js';
 
-const getBillingHistory = asyncHandler(async (req, res) => {
+export const getBillingHistory = asyncHandler(async (req, res) => {
   const page = Math.max(1, Number(req.query.page) || 1);
   const limit = Math.min(50, Math.max(1, Number(req.query.limit) || 12));
   const filter = { userId: req.user._id };
@@ -32,7 +32,7 @@ const getBillingHistory = asyncHandler(async (req, res) => {
   );
 });
 
-const getBillingById = asyncHandler(async (req, res, next) => {
+export const getBillingById = asyncHandler(async (req, res, next) => {
   const { id } = req.params;
   if (!mongoose.isValidObjectId(id)) {
     return next(new ApiError(400, 'Invalid billing record ID.'));
@@ -48,8 +48,3 @@ const getBillingById = asyncHandler(async (req, res, next) => {
 
   return res.status(200).json(new ApiResponse(200, 'Billing record fetched', { record }));
 });
-
-module.exports = {
-  getBillingHistory,
-  getBillingById,
-};

@@ -1,14 +1,14 @@
-const { cloudinary, uploadBufferToCloudinary } = require('../config/cloudinary');
-const Image = require('../models/Image');
-const User = require('../models/User');
-const ApiError = require('../utils/ApiError');
-const env = require('../config/env');
+import { cloudinary, uploadBufferToCloudinary } from '../config/cloudinary.js';
+import Image from '../models/Image.js';
+import User from '../models/User.js';
+import ApiError from '../utils/ApiError.js';
+import env from '../config/env.js';
 
-async function uploadOriginal(file, userId, tool) {
+export async function uploadOriginal(file, userId, tool) {
   return uploadBufferToCloudinary(file.buffer, `pixelcraft/${userId}/${tool}/originals`);
 }
 
-async function applyCloudinaryTransform(publicId, userId, tool, transformation) {
+export async function applyCloudinaryTransform(publicId, userId, tool, transformation) {
   const transformedUrl = cloudinary.url(publicId, {
     secure: true,
     transformation,
@@ -22,7 +22,7 @@ async function applyCloudinaryTransform(publicId, userId, tool, transformation) 
   return result;
 }
 
-async function callClearBackdropAPI(file, bgColor) {
+export async function callClearBackdropAPI(file, bgColor) {
   if (!env.CLEARBACKDROP_API_KEY) {
     throw new ApiError(503, 'ClearBackdrop API key is not configured on the server.');
   }
@@ -82,7 +82,7 @@ async function callClearBackdropAPI(file, bgColor) {
   }
 }
 
-async function saveImageRecordAndUsage({ userId, file, original, processed, tool }) {
+export async function saveImageRecordAndUsage({ userId, file, original, processed, tool }) {
   const record = await Image.create({
     userId,
     originalName: file.originalname,
@@ -109,10 +109,3 @@ async function saveImageRecordAndUsage({ userId, file, original, processed, tool
 
   return record;
 }
-
-module.exports = {
-  uploadOriginal,
-  applyCloudinaryTransform,
-  callClearBackdropAPI,
-  saveImageRecordAndUsage,
-};

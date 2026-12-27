@@ -1,15 +1,15 @@
-const ApiError = require('../utils/ApiError');
-const ApiResponse = require('../utils/ApiResponse');
-const asyncHandler = require('../utils/asyncHandler');
-const { uploadBufferToCloudinary } = require('../config/cloudinary');
-const {
+import ApiError from '../utils/ApiError.js';
+import ApiResponse from '../utils/ApiResponse.js';
+import asyncHandler from '../utils/asyncHandler.js';
+import { uploadBufferToCloudinary } from '../config/cloudinary.js';
+import {
   uploadOriginal,
   applyCloudinaryTransform,
   callClearBackdropAPI,
   saveImageRecordAndUsage,
-} = require('../services/imageProcessingService');
+} from '../services/imageProcessingService.js';
 
-const removeBackground = asyncHandler(async (req, res, next) => {
+export const removeBackground = asyncHandler(async (req, res, next) => {
   if (!req.file) return next(new ApiError(400, 'Image file is required.'));
 
   const original = await uploadOriginal(req.file, req.user._id, 'bg-removal');
@@ -30,7 +30,7 @@ const removeBackground = asyncHandler(async (req, res, next) => {
   return res.status(201).json(new ApiResponse(201, 'Background removed successfully', { image }));
 });
 
-const resizeImage = asyncHandler(async (req, res, next) => {
+export const resizeImage = asyncHandler(async (req, res, next) => {
   if (!req.file) return next(new ApiError(400, 'Image file is required.'));
 
   const width = Number(req.body.width);
@@ -57,7 +57,7 @@ const resizeImage = asyncHandler(async (req, res, next) => {
   return res.status(201).json(new ApiResponse(201, 'Image resized successfully', { image }));
 });
 
-const compressImage = asyncHandler(async (req, res, next) => {
+export const compressImage = asyncHandler(async (req, res, next) => {
   if (!req.file) return next(new ApiError(400, 'Image file is required.'));
 
   const quality = req.body.quality ? Number(req.body.quality) : 'auto';
@@ -87,7 +87,7 @@ const compressImage = asyncHandler(async (req, res, next) => {
     .json(new ApiResponse(201, 'Image compressed successfully', { image, savedPercent }));
 });
 
-const applyFilters = asyncHandler(async (req, res, next) => {
+export const applyFilters = asyncHandler(async (req, res, next) => {
   if (!req.file) return next(new ApiError(400, 'Image file is required.'));
 
   const { preset, brightness, contrast, saturation, blur, sharpen } = req.body;
@@ -116,7 +116,7 @@ const applyFilters = asyncHandler(async (req, res, next) => {
   return res.status(201).json(new ApiResponse(201, 'Filters applied successfully', { image }));
 });
 
-const convertFormat = asyncHandler(async (req, res, next) => {
+export const convertFormat = asyncHandler(async (req, res, next) => {
   if (!req.file) return next(new ApiError(400, 'Image file is required.'));
 
   const outputFormat = String(req.body.outputFormat || '').toLowerCase();
@@ -140,11 +140,3 @@ const convertFormat = asyncHandler(async (req, res, next) => {
 
   return res.status(201).json(new ApiResponse(201, 'Image format converted successfully', { image }));
 });
-
-module.exports = {
-  removeBackground,
-  resizeImage,
-  compressImage,
-  applyFilters,
-  convertFormat,
-};

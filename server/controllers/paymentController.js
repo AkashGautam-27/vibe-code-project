@@ -1,14 +1,14 @@
-const crypto = require('crypto');
-const mongoose = require('mongoose');
-const Payment = require('../models/Payment');
-const Subscription = require('../models/Subscription');
-const User = require('../models/User');
-const ApiError = require('../utils/ApiError');
-const ApiResponse = require('../utils/ApiResponse');
-const asyncHandler = require('../utils/asyncHandler');
-const env = require('../config/env');
-const { PLANS, getPlanConfig } = require('../constants/plans');
-const { getRazorpayInstance } = require('../config/razorpay');
+import crypto from 'crypto';
+import mongoose from 'mongoose';
+import Payment from '../models/Payment.js';
+import Subscription from '../models/Subscription.js';
+import User from '../models/User.js';
+import ApiError from '../utils/ApiError.js';
+import ApiResponse from '../utils/ApiResponse.js';
+import asyncHandler from '../utils/asyncHandler.js';
+import env from '../config/env.js';
+import { PLANS, getPlanConfig } from '../constants/plans.js';
+import { getRazorpayInstance } from '../config/razorpay.js';
 
 async function activateSubscription(userId, subscriptionId) {
   const pendingSub = await Subscription.findOne({ _id: subscriptionId, userId });
@@ -18,7 +18,6 @@ async function activateSubscription(userId, subscriptionId) {
   const startDate = new Date();
   const endDate = new Date(startDate.getTime() + days * 24 * 60 * 60 * 1000);
 
-  // Cancel any previous active paid subscription to avoid duplicates
   await Subscription.updateMany(
     { userId, _id: { $ne: pendingSub._id }, status: 'active' },
     { $set: { status: 'cancelled' } }
@@ -33,7 +32,7 @@ async function activateSubscription(userId, subscriptionId) {
   return pendingSub;
 }
 
-const createOrder = asyncHandler(async (req, res, next) => {
+export const createOrder = asyncHandler(async (req, res, next) => {
   const razorpay = getRazorpayInstance();
   if (!razorpay) {
     return next(new ApiError(503, 'Razorpay credentials are not configured on the server.'));
@@ -90,7 +89,7 @@ const createOrder = asyncHandler(async (req, res, next) => {
   );
 });
 
-const verifyPayment = asyncHandler(async (req, res, next) => {
+export const verifyPayment = asyncHandler(async (req, res, next) => {
   const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body;
   if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
     return next(new ApiError(400, 'Missing Razorpay verification fields.'));
@@ -138,7 +137,7 @@ const verifyPayment = asyncHandler(async (req, res, next) => {
   );
 });
 
-const handleWebhook = asyncHandler(async (req, res, next) => {
+export const handleWebhook = asyncHandler(async (req, res, next) => {
   const signature = req.headers['x-razorpay-signature'];
   if (!signature || !env.RAZORPAY_WEBHOOK_SECRET) {
     return next(new ApiError(400, 'Webhook signature or secret missing.'));
@@ -180,7 +179,7 @@ const handleWebhook = asyncHandler(async (req, res, next) => {
   return res.status(200).json({ received: true });
 });
 
-const getPaymentHistory = asyncHandler(async (req, res) => {
+export const getPaymentHistory = asyncHandler(async (req, res) => {
   const page = Math.max(1, Number(req.query.page) || 1);
   const limit = Math.min(50, Math.max(1, Number(req.query.limit) || 12));
 
@@ -203,7 +202,7 @@ const getPaymentHistory = asyncHandler(async (req, res) => {
   );
 });
 
-const getPaymentById = asyncHandler(async (req, res, next) => {
+export const getPaymentById = asyncHandler(async (req, res, next) => {
   const { id } = req.params;
   if (!mongoose.isValidObjectId(id)) {
     return next(new ApiError(400, 'Invalid payment ID.'));
@@ -219,11 +218,3 @@ const getPaymentById = asyncHandler(async (req, res, next) => {
 
   return res.status(200).json(new ApiResponse(200, 'Payment fetched', { payment }));
 });
-
-module.exports = {
-  createOrder,
-  verifyPayment,
-  handleWebhook,
-  getPaymentHistory,
-  getPaymentById,
-};

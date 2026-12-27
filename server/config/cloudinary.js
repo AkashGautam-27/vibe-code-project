@@ -1,4 +1,5 @@
-const cloudinary = require('cloudinary').v2;
+import { v2 as cloudinary } from 'cloudinary';
+import './env.js';
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME || '',
@@ -6,7 +7,7 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET || '',
 });
 
-function uploadBufferToCloudinary(buffer, folder = 'pixelcraft/avatars') {
+export function uploadBufferToCloudinary(buffer, folder = 'pixelcraft/avatars') {
   return new Promise((resolve, reject) => {
     const stream = cloudinary.uploader.upload_stream(
       { folder, resource_type: 'image' },
@@ -19,13 +20,9 @@ function uploadBufferToCloudinary(buffer, folder = 'pixelcraft/avatars') {
   });
 }
 
-async function deleteFromCloudinary(publicId) {
+export async function deleteFromCloudinary(publicId) {
   if (!publicId) return null;
   return cloudinary.uploader.destroy(publicId);
 }
 
-module.exports = {
-  cloudinary,
-  uploadBufferToCloudinary,
-  deleteFromCloudinary,
-};
+export { cloudinary };

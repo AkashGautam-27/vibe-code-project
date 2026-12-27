@@ -1,8 +1,8 @@
-const express = require('express');
-const { body } = require('express-validator');
-const authMiddleware = require('../middlewares/authMiddleware');
-const { avatarUpload } = require('../middlewares/uploadMiddleware');
-const {
+import express from 'express';
+import { body } from 'express-validator';
+import authMiddleware from '../middlewares/authMiddleware.js';
+import { avatarUpload } from '../middlewares/uploadMiddleware.js';
+import {
   getProfile,
   updateProfile,
   updateAvatar,
@@ -10,7 +10,7 @@ const {
   getSettings,
   updateSettings,
   deleteAccount,
-} = require('../controllers/userController');
+} from '../controllers/userController.js';
 
 const router = express.Router();
 
@@ -51,4 +51,4 @@ router.delete(
   deleteAccount
 );
 
-module.exports = router;
+export default router;

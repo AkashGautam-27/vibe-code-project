@@ -1,11 +1,11 @@
-const mongoose = require('mongoose');
-const Image = require('../models/Image');
-const Payment = require('../models/Payment');
-const ApiResponse = require('../utils/ApiResponse');
-const asyncHandler = require('../utils/asyncHandler');
-const { resolveActiveSubscription, getUsageSummary } = require('../services/usageService');
+import mongoose from 'mongoose';
+import Image from '../models/Image.js';
+import Payment from '../models/Payment.js';
+import ApiResponse from '../utils/ApiResponse.js';
+import asyncHandler from '../utils/asyncHandler.js';
+import { resolveActiveSubscription, getUsageSummary } from '../services/usageService.js';
 
-const getOverview = asyncHandler(async (req, res) => {
+export const getOverview = asyncHandler(async (req, res) => {
   const userId = req.user._id;
   const [subscription, usage, totalImages, recentImages] = await Promise.all([
     resolveActiveSubscription(userId),
@@ -34,7 +34,7 @@ const getOverview = asyncHandler(async (req, res) => {
   );
 });
 
-const getActivity = asyncHandler(async (req, res) => {
+export const getActivity = asyncHandler(async (req, res) => {
   const userId = req.user._id;
   const page = Math.max(1, Number(req.query.page) || 1);
   const limit = Math.min(50, Math.max(1, Number(req.query.limit) || 15));
@@ -81,7 +81,7 @@ const getActivity = asyncHandler(async (req, res) => {
   );
 });
 
-const getUsageAnalytics = asyncHandler(async (req, res) => {
+export const getUsageAnalytics = asyncHandler(async (req, res) => {
   const userId = new mongoose.Types.ObjectId(req.user._id);
   const usage = await getUsageSummary(req.user._id);
 
@@ -108,9 +108,3 @@ const getUsageAnalytics = asyncHandler(async (req, res) => {
     })
   );
 });
-
-module.exports = {
-  getOverview,
-  getActivity,
-  getUsageAnalytics,
-};

@@ -1,19 +1,19 @@
-const jwt = require('jsonwebtoken');
-const env = require('../config/env');
+import jwt from 'jsonwebtoken';
+import env from '../config/env.js';
 
-const COOKIE_NAME = 'token';
+export const COOKIE_NAME = 'token';
 
-function signToken(payload) {
+export function signToken(payload) {
   return jwt.sign(payload, env.JWT_SECRET, {
     expiresIn: env.JWT_EXPIRES_IN,
   });
 }
 
-function verifyToken(token) {
+export function verifyToken(token) {
   return jwt.verify(token, env.JWT_SECRET);
 }
 
-function getCookieOptions() {
+export function getCookieOptions() {
   const isProd = env.NODE_ENV === 'production';
   return {
     httpOnly: true,
@@ -23,20 +23,11 @@ function getCookieOptions() {
   };
 }
 
-function setAuthCookie(res, token) {
+export function setAuthCookie(res, token) {
   res.cookie(COOKIE_NAME, token, getCookieOptions());
 }
 
-function clearAuthCookie(res) {
+export function clearAuthCookie(res) {
   const { maxAge, ...clearOpts } = getCookieOptions();
   res.clearCookie(COOKIE_NAME, clearOpts);
 }
-
-module.exports = {
-  COOKIE_NAME,
-  signToken,
-  verifyToken,
-  getCookieOptions,
-  setAuthCookie,
-  clearAuthCookie,
-};

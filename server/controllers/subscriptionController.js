@@ -1,12 +1,12 @@
-const Subscription = require('../models/Subscription');
-const User = require('../models/User');
-const ApiError = require('../utils/ApiError');
-const ApiResponse = require('../utils/ApiResponse');
-const asyncHandler = require('../utils/asyncHandler');
-const { PLANS, PLAN_ORDER, getPlanConfig } = require('../constants/plans');
-const { resolveActiveSubscription, getUsageSummary } = require('../services/usageService');
+import Subscription from '../models/Subscription.js';
+import User from '../models/User.js';
+import ApiError from '../utils/ApiError.js';
+import ApiResponse from '../utils/ApiResponse.js';
+import asyncHandler from '../utils/asyncHandler.js';
+import { PLANS, PLAN_ORDER, getPlanConfig } from '../constants/plans.js';
+import { resolveActiveSubscription, getUsageSummary } from '../services/usageService.js';
 
-const getPlans = asyncHandler(async (req, res) => {
+export const getPlans = asyncHandler(async (req, res) => {
   return res.status(200).json(
     new ApiResponse(200, 'Subscription plans fetched', {
       plans: Object.values(PLANS),
@@ -14,7 +14,7 @@ const getPlans = asyncHandler(async (req, res) => {
   );
 });
 
-const getCurrentSubscription = asyncHandler(async (req, res) => {
+export const getCurrentSubscription = asyncHandler(async (req, res) => {
   const subscription = await resolveActiveSubscription(req.user._id);
   const planConfig = getPlanConfig(subscription.plan);
 
@@ -26,12 +26,12 @@ const getCurrentSubscription = asyncHandler(async (req, res) => {
   );
 });
 
-const getUsage = asyncHandler(async (req, res) => {
+export const getUsage = asyncHandler(async (req, res) => {
   const usage = await getUsageSummary(req.user._id);
   return res.status(200).json(new ApiResponse(200, 'Usage summary fetched', { usage }));
 });
 
-const requestUpgrade = asyncHandler(async (req, res, next) => {
+export const requestUpgrade = asyncHandler(async (req, res, next) => {
   const { plan, billingCycle = 'monthly' } = req.body;
   if (!PLANS[plan] || plan === 'free') {
     return next(new ApiError(400, 'Please select a valid paid plan (pro or premium).'));
@@ -49,7 +49,6 @@ const requestUpgrade = asyncHandler(async (req, res, next) => {
   const amount =
     billingCycle === 'yearly' ? targetConfig.yearlyPriceINR : targetConfig.monthlyPriceINR;
 
-  // Create pending subscription record — NEVER activate without verified Razorpay payment (Phase 8)
   const pendingSub = await Subscription.create({
     userId: req.user._id,
     plan,
@@ -67,7 +66,7 @@ const requestUpgrade = asyncHandler(async (req, res, next) => {
   );
 });
 
-const downgradeSubscription = asyncHandler(async (req, res, next) => {
+export const downgradeSubscription = asyncHandler(async (req, res, next) => {
   const { plan = 'free' } = req.body;
   if (!PLANS[plan]) {
     return next(new ApiError(400, 'Invalid target plan.'));
@@ -99,7 +98,7 @@ const downgradeSubscription = asyncHandler(async (req, res, next) => {
   );
 });
 
-const cancelSubscription = asyncHandler(async (req, res, next) => {
+export const cancelSubscription = asyncHandler(async (req, res, next) => {
   const current = await resolveActiveSubscription(req.user._id);
   if (current.plan === 'free') {
     return next(new ApiError(400, 'Free plan cannot be cancelled.'));
@@ -117,12 +116,3 @@ const cancelSubscription = asyncHandler(async (req, res, next) => {
     })
   );
 });
-
-module.exports = {
-  getPlans,
-  getCurrentSubscription,
-  getUsage,
-  requestUpgrade,
-  downgradeSubscription,
-  cancelSubscription,
-};

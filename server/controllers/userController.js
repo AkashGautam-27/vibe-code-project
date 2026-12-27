@@ -1,12 +1,12 @@
-const { validationResult } = require('express-validator');
-const User = require('../models/User');
-const Image = require('../models/Image');
-const Subscription = require('../models/Subscription');
-const ApiError = require('../utils/ApiError');
-const ApiResponse = require('../utils/ApiResponse');
-const asyncHandler = require('../utils/asyncHandler');
-const { clearAuthCookie } = require('../utils/jwt');
-const { uploadBufferToCloudinary, deleteFromCloudinary } = require('../config/cloudinary');
+import { validationResult } from 'express-validator';
+import User from '../models/User.js';
+import Image from '../models/Image.js';
+import Subscription from '../models/Subscription.js';
+import ApiError from '../utils/ApiError.js';
+import ApiResponse from '../utils/ApiResponse.js';
+import asyncHandler from '../utils/asyncHandler.js';
+import { clearAuthCookie } from '../utils/jwt.js';
+import { uploadBufferToCloudinary, deleteFromCloudinary } from '../config/cloudinary.js';
 
 function safeProfile(user) {
   return {
@@ -22,11 +22,11 @@ function safeProfile(user) {
   };
 }
 
-const getProfile = asyncHandler(async (req, res) => {
+export const getProfile = asyncHandler(async (req, res) => {
   return res.status(200).json(new ApiResponse(200, 'Profile fetched', { user: safeProfile(req.user) }));
 });
 
-const updateProfile = asyncHandler(async (req, res, next) => {
+export const updateProfile = asyncHandler(async (req, res, next) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
     return next(new ApiError(400, 'Validation failed', errors.array()));
@@ -41,7 +41,7 @@ const updateProfile = asyncHandler(async (req, res, next) => {
   return res.status(200).json(new ApiResponse(200, 'Profile updated', { user: safeProfile(user) }));
 });
 
-const updateAvatar = asyncHandler(async (req, res, next) => {
+export const updateAvatar = asyncHandler(async (req, res, next) => {
   if (!req.file) {
     return next(new ApiError(400, 'Please upload an avatar image file.'));
   }
@@ -63,7 +63,7 @@ const updateAvatar = asyncHandler(async (req, res, next) => {
     .json(new ApiResponse(200, 'Avatar updated successfully', { avatar: user.avatar }));
 });
 
-const changePassword = asyncHandler(async (req, res, next) => {
+export const changePassword = asyncHandler(async (req, res, next) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
     return next(new ApiError(400, 'Validation failed', errors.array()));
@@ -92,13 +92,13 @@ const changePassword = asyncHandler(async (req, res, next) => {
   return res.status(200).json(new ApiResponse(200, 'Password updated successfully', null));
 });
 
-const getSettings = asyncHandler(async (req, res) => {
+export const getSettings = asyncHandler(async (req, res) => {
   return res
     .status(200)
     .json(new ApiResponse(200, 'Settings fetched', { preferences: req.user.preferences }));
 });
 
-const updateSettings = asyncHandler(async (req, res, next) => {
+export const updateSettings = asyncHandler(async (req, res, next) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
     return next(new ApiError(400, 'Validation failed', errors.array()));
@@ -129,7 +129,7 @@ const updateSettings = asyncHandler(async (req, res, next) => {
     .json(new ApiResponse(200, 'Settings updated', { preferences: user.preferences }));
 });
 
-const deleteAccount = asyncHandler(async (req, res, next) => {
+export const deleteAccount = asyncHandler(async (req, res, next) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
     return next(new ApiError(400, 'Please confirm account deletion explicitly.', errors.array()));
@@ -138,7 +138,6 @@ const deleteAccount = asyncHandler(async (req, res, next) => {
   const user = await User.findById(req.user._id);
   if (!user) return next(new ApiError(404, 'User not found.'));
 
-  // Clean up Cloudinary assets safely (payment records retained for financial compliance)
   const images = await Image.find({ userId: user._id });
   await Promise.allSettled(
     images.flatMap((img) => [
@@ -159,13 +158,3 @@ const deleteAccount = asyncHandler(async (req, res, next) => {
     .status(200)
     .json(new ApiResponse(200, 'Account and associated image data deleted. Payment records retained per policy.', null));
 });
-
-module.exports = {
-  getProfile,
-  updateProfile,
-  updateAvatar,
-  changePassword,
-  getSettings,
-  updateSettings,
-  deleteAccount,
-};

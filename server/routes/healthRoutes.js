@@ -1,6 +1,6 @@
-const express = require('express');
-const { getDBStatus } = require('../config/db');
-const ApiResponse = require('../utils/ApiResponse');
+import express from 'express';
+import { getDBStatus } from '../config/db.js';
+import ApiResponse from '../utils/ApiResponse.js';
 
 const router = express.Router();
 
@@ -14,4 +14,4 @@ router.get('/health', (req, res) => {
   return res.status(200).json(new ApiResponse(200, 'PixelCraft AI API is healthy', payload));
 });
 
-module.exports = router;
+export default router;

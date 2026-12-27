@@ -1,6 +1,6 @@
-const ApiError = require('../utils/ApiError');
+import ApiError from '../utils/ApiError.js';
 
-function roleMiddleware(...allowedRoles) {
+export default function roleMiddleware(...allowedRoles) {
   return (req, res, next) => {
     if (!req.user) {
       return next(new ApiError(401, 'Authentication required.'));
@@ -11,5 +11,3 @@ function roleMiddleware(...allowedRoles) {
     next();
   };
 }
-
-module.exports = roleMiddleware;

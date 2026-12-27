@@ -1,10 +1,10 @@
-const passport = require('passport');
-const GoogleStrategy = require('passport-google-oauth20').Strategy;
-const User = require('../models/User');
-const Subscription = require('../models/Subscription');
-const env = require('./env');
+import passport from 'passport';
+import { Strategy as GoogleStrategy } from 'passport-google-oauth20';
+import User from '../models/User.js';
+import Subscription from '../models/Subscription.js';
+import env from './env.js';
 
-function configurePassport() {
+export default function configurePassport() {
   if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
     console.warn('[AUTH] Google OAuth credentials not set. Google strategy skipped.');
     return;
@@ -65,5 +65,3 @@ function configurePassport() {
     )
   );
 }
-
-module.exports = configurePassport;

@@ -1,11 +1,11 @@
-const express = require('express');
-const authMiddleware = require('../middlewares/authMiddleware');
-const {
+import express from 'express';
+import authMiddleware from '../middlewares/authMiddleware.js';
+import {
   createOrder,
   verifyPayment,
   getPaymentHistory,
   getPaymentById,
-} = require('../controllers/paymentController');
+} from '../controllers/paymentController.js';
 
 const router = express.Router();
 
@@ -16,4 +16,4 @@ router.post('/verify', verifyPayment);
 router.get('/history', getPaymentHistory);
 router.get('/:id', getPaymentById);
 
-module.exports = router;
+export default router;

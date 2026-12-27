@@ -1,15 +1,14 @@
-const mongoose = require('mongoose');
-const Subscription = require('../models/Subscription');
-const Image = require('../models/Image');
-const User = require('../models/User');
-const { getPlanConfig } = require('../constants/plans');
+import mongoose from 'mongoose';
+import Subscription from '../models/Subscription.js';
+import Image from '../models/Image.js';
+import User from '../models/User.js';
+import { getPlanConfig } from '../constants/plans.js';
 
-async function resolveActiveSubscription(userId) {
+export async function resolveActiveSubscription(userId) {
   let sub = await Subscription.findOne({ userId, status: { $in: ['active', 'cancelled'] } }).sort({
     createdAt: -1,
   });
 
-  // Auto-expire paid subscription if endDate has passed
   if (sub && sub.plan !== 'free' && sub.endDate && new Date(sub.endDate) < new Date()) {
     sub.status = 'expired';
     await sub.save();
@@ -41,7 +40,7 @@ async function resolveActiveSubscription(userId) {
   return sub;
 }
 
-async function getUsageSummary(userId) {
+export async function getUsageSummary(userId) {
   const sub = await resolveActiveSubscription(userId);
   const plan = getPlanConfig(sub.plan);
 
@@ -91,8 +90,3 @@ async function getUsageSummary(userId) {
     maxFileSizeMB: plan.maxFileSizeMB,
   };
 }
-
-module.exports = {
-  resolveActiveSubscription,
-  getUsageSummary,
-};

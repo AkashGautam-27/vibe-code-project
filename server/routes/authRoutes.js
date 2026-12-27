@@ -1,16 +1,16 @@
-const express = require('express');
-const passport = require('passport');
-const { body } = require('express-validator');
-const rateLimit = require('express-rate-limit');
-const {
+import express from 'express';
+import passport from 'passport';
+import { body } from 'express-validator';
+import rateLimit from 'express-rate-limit';
+import {
   signup,
   login,
   logout,
   getMe,
   googleCallback,
-} = require('../controllers/authController');
-const authMiddleware = require('../middlewares/authMiddleware');
-const env = require('../config/env');
+} from '../controllers/authController.js';
+import authMiddleware from '../middlewares/authMiddleware.js';
+import env from '../config/env.js';
 
 const router = express.Router();
 
@@ -58,4 +58,4 @@ router.get(
   googleCallback
 );
 
-module.exports = router;
+export default router;

@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import Logo from './Logo';
 import { logout } from '../features/authSlice';
+import { authAPI } from '../services/api';
 
 const NAV_ITEMS = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -42,7 +43,12 @@ export default function AppLayout({ title, subtitle, children }) {
   const creditsLeft = Math.max(0, usage.bgRemovalLimit - usage.bgRemovalUsed);
   const creditPercent = Math.min(100, Math.round((usage.bgRemovalUsed / usage.bgRemovalLimit) * 100));
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    try {
+      await authAPI.logout();
+    } catch {
+      // Clear local state regardless
+    }
     dispatch(logout());
     navigate('/login');
   };
@@ -111,12 +117,16 @@ export default function AppLayout({ title, subtitle, children }) {
       {/* User Footer */}
       <div className="p-3 border-t border-dark-outline-variant/40 flex items-center gap-3">
         <div className="w-9 h-9 rounded-full bg-gradient-to-br from-brand-purple to-brand-cyan flex items-center justify-center text-xs font-bold text-white shrink-0">
-          {user?.avatar || 'AS'}
+          {user?.avatar?.startsWith('http') ? (
+            <img src={user.avatar} alt={user?.name || 'User'} className="w-full h-full rounded-full object-cover" />
+          ) : (
+            (user?.name || 'U').slice(0, 2).toUpperCase()
+          )}
         </div>
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-medium text-white truncate">{user?.name || 'Aarav Sharma'}</p>
+          <p className="text-sm font-medium text-white truncate">{user?.name || 'User'}</p>
           <p className="text-xs text-dark-outline capitalize truncate">
-            {user?.activePlan || 'pro'} plan
+            {user?.subscription?.plan || user?.activePlan || 'free'} plan
           </p>
         </div>
         <button
@@ -184,7 +194,11 @@ export default function AppLayout({ title, subtitle, children }) {
               to="/settings"
               className="w-8 h-8 rounded-full bg-brand-purple/25 border border-brand-purple/40 text-dark-primary flex items-center justify-center text-xs font-bold hover:bg-brand-purple hover:text-white transition-colors"
             >
-              {user?.avatar || 'AS'}
+              {user?.avatar?.startsWith('http') ? (
+                <img src={user.avatar} alt={user?.name || 'User'} className="w-full h-full rounded-full object-cover" />
+              ) : (
+                (user?.name || 'U').slice(0, 2).toUpperCase()
+              )}
             </Link>
           </div>
         </header>

@@ -1,6 +1,6 @@
-const env = require('../config/env');
+import env from '../config/env.js';
 
-function errorMiddleware(err, req, res, next) {
+export default function errorMiddleware(err, req, res, next) {
   const statusCode = err.statusCode || 500;
   const response = {
     success: false,
@@ -17,5 +17,3 @@ function errorMiddleware(err, req, res, next) {
 
   res.status(statusCode).json(response);
 }
-
-module.exports = errorMiddleware;

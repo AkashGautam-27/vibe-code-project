@@ -1,24 +1,32 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { INITIAL_IMAGES, PAYMENT_HISTORY } from '../utils/mockData';
 
 const appSlice = createSlice({
   name: 'app',
   initialState: {
-    images: INITIAL_IMAGES,
+    images: [],
     usage: {
-      bgRemovalUsed: 18,
-      bgRemovalLimit: 50,
-      generalEditUsed: 74,
-      generalEditLimit: 250,
-      storageUsedMB: 218,
-      storageLimitMB: 1024,
+      bgRemovalUsed: 0,
+      bgRemovalLimit: 5,
+      generalEditUsed: 0,
+      generalEditLimit: 25,
+      storageUsedMB: 0,
+      storageLimitMB: 50,
     },
-    payments: PAYMENT_HISTORY,
+    payments: [],
     selectedPlanForCheckout: 'pro',
     theme: 'dark',
     toast: null,
   },
   reducers: {
+    setImages: (state, action) => {
+      state.images = action.payload;
+    },
+    setUsage: (state, action) => {
+      state.usage = { ...state.usage, ...action.payload };
+    },
+    setPayments: (state, action) => {
+      state.payments = action.payload;
+    },
     addProcessedImage: (state, action) => {
       state.images.unshift(action.payload);
       if (action.payload.operation === 'bg-removal') {
@@ -62,6 +70,9 @@ const appSlice = createSlice({
 });
 
 export const {
+  setImages,
+  setUsage,
+  setPayments,
   addProcessedImage,
   deleteImage,
   setSelectedPlanForCheckout,

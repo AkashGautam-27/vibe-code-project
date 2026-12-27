@@ -1,11 +1,11 @@
-const { validationResult } = require('express-validator');
-const User = require('../models/User');
-const Subscription = require('../models/Subscription');
-const ApiError = require('../utils/ApiError');
-const ApiResponse = require('../utils/ApiResponse');
-const asyncHandler = require('../utils/asyncHandler');
-const { signToken, setAuthCookie, clearAuthCookie } = require('../utils/jwt');
-const env = require('../config/env');
+import { validationResult } from 'express-validator';
+import User from '../models/User.js';
+import Subscription from '../models/Subscription.js';
+import ApiError from '../utils/ApiError.js';
+import ApiResponse from '../utils/ApiResponse.js';
+import asyncHandler from '../utils/asyncHandler.js';
+import { signToken, setAuthCookie, clearAuthCookie } from '../utils/jwt.js';
+import env from '../config/env.js';
 
 function formatSafeUser(user) {
   return {
@@ -22,7 +22,7 @@ function formatSafeUser(user) {
   };
 }
 
-const signup = asyncHandler(async (req, res, next) => {
+export const signup = asyncHandler(async (req, res, next) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
     return next(new ApiError(400, 'Validation failed', errors.array()));
@@ -62,7 +62,7 @@ const signup = asyncHandler(async (req, res, next) => {
     .json(new ApiResponse(201, 'Account created successfully', { user: formatSafeUser(populatedUser) }));
 });
 
-const login = asyncHandler(async (req, res, next) => {
+export const login = asyncHandler(async (req, res, next) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
     return next(new ApiError(400, 'Validation failed', errors.array()));
@@ -85,27 +85,19 @@ const login = asyncHandler(async (req, res, next) => {
     .json(new ApiResponse(200, 'Login successful', { user: formatSafeUser(user) }));
 });
 
-const logout = asyncHandler(async (req, res) => {
+export const logout = asyncHandler(async (req, res) => {
   clearAuthCookie(res);
   return res.status(200).json(new ApiResponse(200, 'Logged out successfully', null));
 });
 
-const getMe = asyncHandler(async (req, res) => {
+export const getMe = asyncHandler(async (req, res) => {
   return res
     .status(200)
     .json(new ApiResponse(200, 'Authenticated user fetched', { user: formatSafeUser(req.user) }));
 });
 
-const googleCallback = asyncHandler(async (req, res) => {
+export const googleCallback = asyncHandler(async (req, res) => {
   const token = signToken({ userId: req.user._id, role: req.user.role });
   setAuthCookie(res, token);
   return res.redirect(`${env.CLIENT_URL}/dashboard`);
 });
-
-module.exports = {
-  signup,
-  login,
-  logout,
-  getMe,
-  googleCallback,
-};

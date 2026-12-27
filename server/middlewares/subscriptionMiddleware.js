@@ -1,8 +1,8 @@
-const ApiError = require('../utils/ApiError');
-const asyncHandler = require('../utils/asyncHandler');
-const { getUsageSummary } = require('../services/usageService');
+import ApiError from '../utils/ApiError.js';
+import asyncHandler from '../utils/asyncHandler.js';
+import { getUsageSummary } from '../services/usageService.js';
 
-function checkProcessingQuota(toolType = 'general') {
+export function checkProcessingQuota(toolType = 'general') {
   return asyncHandler(async (req, res, next) => {
     const summary = await getUsageSummary(req.user._id);
 
@@ -28,5 +28,3 @@ function checkProcessingQuota(toolType = 'general') {
     next();
   });
 }
-
-module.exports = { checkProcessingQuota };
