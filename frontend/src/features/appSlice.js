@@ -6,7 +6,7 @@ const appSlice = createSlice({
     images: [],
     usage: {
       bgRemovalUsed: 0,
-      bgRemovalLimit: 5,
+      bgRemovalLimit: 20,
       generalEditUsed: 0,
       generalEditLimit: 25,
       storageUsedMB: 0,
@@ -44,7 +44,7 @@ const appSlice = createSlice({
     recordPayment: (state, action) => {
       state.payments.unshift(action.payload);
       if (action.payload.planCode === 'free') {
-        state.usage.bgRemovalLimit = 5;
+        state.usage.bgRemovalLimit = 20;
         state.usage.generalEditLimit = 25;
         state.usage.storageLimitMB = 50;
       } else if (action.payload.planCode === 'pro') {
@@ -52,7 +52,7 @@ const appSlice = createSlice({
         state.usage.generalEditLimit = 250;
         state.usage.storageLimitMB = 1024;
       } else if (action.payload.planCode === 'premium') {
-        state.usage.bgRemovalLimit = 200;
+        state.usage.bgRemovalLimit = 100;
         state.usage.generalEditLimit = 1000;
         state.usage.storageLimitMB = 5120;
       }

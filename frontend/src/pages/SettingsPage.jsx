@@ -102,10 +102,10 @@ export default function SettingsPage() {
               <div>
                 <div className="flex items-center gap-2">
                   <h3 className="text-base font-semibold text-white">{user?.name}</h3>
-                  <Badge variant="primary" className="capitalize">{user?.activePlan || 'pro'} plan</Badge>
+                  <Badge variant="primary" className="capitalize">{user?.activePlan || 'free'} plan</Badge>
                 </div>
                 <p className="text-xs text-dark-outline mt-0.5">
-                  Member since {user?.memberSince || 'March 2026'}
+                  Member since {user?.memberSince || ''}
                 </p>
               </div>
             </div>

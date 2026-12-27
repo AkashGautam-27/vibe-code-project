@@ -4,8 +4,10 @@ import { useDispatch } from 'react-redux';
 import { Loader2 } from 'lucide-react';
 import Toast from './components/Toast';
 import ProtectedRoute from './components/ProtectedRoute';
-import { authAPI } from './services/api';
+import { authAPI, imageAPI, paymentAPI, subscriptionAPI } from './services/api';
 import { loginSuccess, logout } from './features/authSlice';
+import { setImages, setPayments, setUsage } from './features/appSlice';
+import { formatBytes } from './utils/format';
 import LandingPage from './pages/LandingPage';
 import FeaturesPage from './pages/FeaturesPage';
 import PricingPage from './pages/PricingPage';
@@ -31,9 +33,67 @@ export default function App() {
     let active = true;
     authAPI
       .getMe()
-      .then((res) => {
+      .then(async (res) => {
         if (active && res.data?.user) {
           dispatch(loginSuccess(res.data.user));
+          const [usageRes, imagesRes, paymentsRes] = await Promise.allSettled([
+            subscriptionAPI.getUsage(),
+            imageAPI.listImages({ limit: 50 }),
+            paymentAPI.getHistory({ limit: 50 }),
+          ]);
+
+          if (active && usageRes.status === 'fulfilled' && usageRes.value?.data?.usage) {
+            const u = usageRes.value.data.usage;
+            dispatch(
+              setUsage({
+                bgRemovalUsed: u.bgRemovalUsed,
+                bgRemovalLimit: u.bgRemovalLimit,
+                generalEditUsed: u.generalEditUsed,
+                generalEditLimit: u.generalEditLimit,
+                storageUsedMB: Math.round((u.storageUsedBytes || 0) / (1024 * 1024)),
+                storageLimitMB: Math.round((u.storageLimitBytes || 0) / (1024 * 1024)),
+              })
+            );
+          }
+
+          if (active && imagesRes.status === 'fulfilled' && Array.isArray(imagesRes.value?.data?.images)) {
+            const mappedImages = imagesRes.value.data.images.map((img) => ({
+              id: img._id,
+              name: img.originalName || 'image',
+              operation: img.editingTool,
+              originalSize: formatBytes(img.originalSize),
+              processedSize: formatBytes(img.outputSize),
+              dimensions: `${img.width || 0} × ${img.height || 0}`,
+              format: (img.outputFormat || 'PNG').toUpperCase(),
+              outputUrl: img.outputUrl,
+              imageUrl: img.imageUrl,
+              createdAt: new Date(img.createdAt).toLocaleDateString('en-IN', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric',
+              }),
+              accent: 'from-brand-purple/40 to-brand-cyan/30',
+            }));
+            dispatch(setImages(mappedImages));
+          }
+
+          if (active && paymentsRes.status === 'fulfilled' && Array.isArray(paymentsRes.value?.data?.payments)) {
+            const mappedPayments = paymentsRes.value.data.payments.map((p) => ({
+              id: p.razorpayPaymentId || p.razorpayOrderId || p._id,
+              date: new Date(p.createdAt).toLocaleDateString('en-IN', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric',
+              }),
+              plan: p.subscriptionId?.plan
+                ? `${p.subscriptionId.plan.charAt(0).toUpperCase() + p.subscriptionId.plan.slice(1)} Plan`
+                : 'Plan',
+              amount: `₹${p.amount}`,
+              status: p.status === 'success' ? 'Paid' : p.status,
+              method: 'Razorpay',
+            }));
+            dispatch(setPayments(mappedPayments));
+          }
         }
       })
       .catch(() => {
