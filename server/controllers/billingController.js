@@ -126,18 +126,20 @@ export const downloadInvoicePdf = asyncHandler(async (req, res, next) => {
   `;
 
   const browser = await puppeteer.launch({
-    headless: 'new',
+    headless: true,
     args: ['--no-sandbox', '--disable-setuid-sandbox'],
   });
 
   try {
     const page = await browser.newPage();
-    await page.setContent(html, { waitUntil: 'networkidle0' });
-    const pdfBuffer = await page.pdf({ format: 'A4', printBackground: true });
+    await page.setContent(html, { waitUntil: 'load' });
+    const pdfBytes = await page.pdf({ format: 'A4', printBackground: true });
+    const pdfBuffer = Buffer.from(pdfBytes);
 
     res.setHeader('Content-Type', 'application/pdf');
     res.setHeader('Content-Disposition', `attachment; filename="PixelCraft-Invoice-${invoiceId}.pdf"`);
-    return res.send(pdfBuffer);
+    res.setHeader('Content-Length', pdfBuffer.length);
+    return res.end(pdfBuffer);
   } finally {
     await browser.close();
   }
